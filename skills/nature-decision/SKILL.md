@@ -1,6 +1,6 @@
 ---
 name: nature-decision
-description: Help with real decisions in life, learning, career, investment, resources and research using source-grounded frameworks distilled from leading thinkers. Use for 决策建议、人生或学习取舍、投资决策思路、科研资源分配、名家视角科研取舍、多视角决策 or 用大牛智慧帮我选择; preserve scientific-judgment and professional-advice boundaries.
+description: Help the user make real decisions in life, learning, career, investment, resource allocation and research, combining a structured compare-then-recommend procedure with source-grounded frameworks distilled from leading thinkers. Use when the user asks 决策建议、该不该、要不要、值不值得、帮我选、帮我决定、人生或学习取舍、投资决策思路、科研资源分配、名家视角科研取舍、多视角决策、用大牛智慧帮我选择, or asks "should I...", "which option...", "is it worth...", or weighs trade-offs between concrete alternatives. Do NOT use for standalone judgments of scientific value, novelty or mechanism credibility (nature-scientific-insight's role), for distilling a new thinker's framework (nature-scholar-distiller), or for plain verifiable factual lookups.
 ---
 
 # 跨领域决策智囊
@@ -60,7 +60,9 @@ and date; the cards are not live financial, legal, medical or scientific data.
 ## Decision procedure
 
 1. **Frame the actual choice.** Identify the desired outcome, feasible options,
-   decision deadline, constraints and whose interests matter. Include the
+   decision deadline, constraints and whose interests matter. Classify it as a
+   one-way door (hard to reverse, high stakes) or a two-way door (easily
+   reversible) and set the effort level accordingly. Include the
    status quo or a short information-gathering option when genuinely feasible.
    Do not assume a single bottleneck, objective or stakeholder.
 2. **Separate evidence from assumptions.** Use facts already supplied and
@@ -83,7 +85,10 @@ and date; the cards are not live financial, legal, medical or scientific data.
    do not quote, forecast X's private choice or imply X's approval. If the user
    wants a direct pick, give your own recommendation.
 4. **Recommend conditionally.** Compare expected benefits and costs, downside,
-   reversibility and evidence. Give a clear provisional choice when justified,
+   reversibility and evidence. For a one-way-door decision, run a pre-mortem
+   first: assume the recommended option failed within a year, identify the
+   most likely causes, and check whether any can be eliminated before
+   deciding. Give a clear provisional choice when justified,
    the assumptions it depends on, the strongest reason against it, and what
    would change the recommendation. If evidence is insufficient, say what is
    unknown and recommend the smallest useful information-gathering step instead.
@@ -98,6 +103,8 @@ For a consequential choice, a compact answer normally includes: **recommendation
 and assumptions; option comparison; relevant sourced perspectives and their
 conflict; key unknowns and reversal conditions; next action**. Shorten this for
 routine decisions. Do not use a rigid template when it obscures the answer.
+For two calibrated output examples (routine and consequential), see
+[references/example-decisions.md](references/example-decisions.md).
 
 ## Privacy, stakes and control
 
