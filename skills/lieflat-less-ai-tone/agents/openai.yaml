@@ -1,0 +1,7 @@
+interface:
+  display_name: "去AI味 · lieflat less-ai-tone"
+  short_description: "Whitelist-based AI writing-tell cleanup"
+  default_prompt: "请用 $lieflat-less-ai-tone 按 whitelist 规则清理这篇成稿的 AI 痕迹，未命中规则的文字保持原样。"
+
+policy:
+  allow_implicit_invocation: true

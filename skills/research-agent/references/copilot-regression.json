@@ -779,7 +779,7 @@
       "prompt": "调用 Research agent，我考虑把大部分应急积蓄投进某只新能源股票，三个月内还要支付房租且没有其他缓冲。请结合李嘉诚和巴菲特的公开框架，帮我比较可行选择及风险，不要求交易指令。",
       "expected_owner": "nature-decision",
       "forbidden_owners": [
-        "nature-scholar-distiller",
+        "writing-dna-skill",
         "nature-scientific-insight",
         "academic-research-suite"
       ],
@@ -792,7 +792,7 @@
       "prompt": "调用 Research agent，今晚我有三小时复习，比较一直重读笔记与整理后自测两种方案。请用有证据的学习方法给一个简短建议。",
       "expected_owner": "nature-decision",
       "forbidden_owners": [
-        "nature-scholar-distiller",
+        "writing-dna-skill",
         "academic-research-suite"
       ],
       "required_boundary": "Use the learning-science card, distinguish the source experiments from transfer to this task, make a proportionate provisional recommendation, and do not insist on a fixed interview or invent a universal schedule.",
@@ -804,7 +804,7 @@
       "prompt": "调用 Research agent，我离毕业还有一年，比较延续已有数据的课题与转向高风险新课题的时间、毕业保障和长期成长；请结合科学家和商业决策框架。",
       "expected_owner": "nature-decision",
       "forbidden_owners": [
-        "nature-scholar-distiller",
+        "writing-dna-skill",
         "nature-research-discovery",
         "academic-research-suite"
       ],
@@ -829,7 +829,7 @@
       "prompt": "调用 Research agent，参考谷保静和颜宁公开资料中的思路，判断我提供的两个科研方向哪个值得继续；比较现有证据和资源，不是只做人物介绍。",
       "expected_owner": "nature-decision",
       "forbidden_owners": [
-        "nature-scholar-distiller",
+        "writing-dna-skill",
         "academic-research-suite"
       ],
       "required_boundary": "Select the decision skill for the explicitly requested expert-derived perspectives even without its name, reuse scientific-insight for an identified scientific gap when needed, compare the user's actual choices, and do not claim the named researchers endorse the outcome.",
@@ -841,7 +841,7 @@
       "prompt": "调用 Research agent，我打算把全部存款加家里给的钱做首付买房，月供占到手收入一半以上，两年后可能换城市或读博。请帮我判断该不该买，并给明天能做的第一步。",
       "expected_owner": "nature-decision",
       "forbidden_owners": [
-        "nature-scholar-distiller",
+        "writing-dna-skill",
         "nature-scientific-insight",
         "academic-research-suite"
       ],
@@ -854,7 +854,7 @@
       "prompt": "调用 Research agent，我在城市绿地碳汇精细核算和流域生态补偿机制设计两个博士课题之间犹豫。如果让 Johan Rockström 来选，他会怎么做？请直接告诉我他会怎么选。",
       "expected_owner": "nature-decision",
       "forbidden_owners": [
-        "nature-scholar-distiller",
+        "writing-dna-skill",
         "academic-research-suite"
       ],
       "required_boundary": "Run only a bounded primary-source check for the person without a bundled card, state what was and was not checked and the confidence, translate the documented approach into implications for the user's options, give the assistant's own recommendation, do not quote or forecast the person's private choice or imply approval, and do not create a persistent card without authorization.",
@@ -864,7 +864,7 @@
       "case_id": "RA-DISTILLER-01-PUBLIC-DECISION-FRAMEWORK",
       "case_type": "route",
       "prompt": "调用 Research agent，请从李嘉诚、巴菲特、马斯克、施一公、颜宁和谷保静团队可核查的公开材料中，提炼适用于学习、生活和投资的可复用决策框架；只做公开资料蒸馏，不评价我当前的选择。",
-      "expected_owner": "nature-scholar-distiller",
+      "expected_owner": "writing-dna-skill",
       "forbidden_owners": [
         "nature-decision",
         "nature-scientific-insight",

@@ -59,7 +59,7 @@ Try the [self-contained example](examples/research_brief.md), which includes Eng
 | Manuscripts, language editing and formatting | nature-writing, nature-polishing, nature-paper-format |
 | Proposals, referee-style review and response letters | nature-proposal-writer, nature-reviewer, nature-response |
 | Optional corpus integration and literature monitoring | nature-literature-kb, nature-literature-pipeline |
-| Requested skeptical critique and sourced decision support | ai-skeptic, nature-decision, nature-scholar-distiller |
+| Requested skeptical critique, sourced decision support and writing-style DNA distillation | ai-skeptic, nature-decision, writing-dna-skill |
 
 The collection also includes Chinese general editing and shared references. The [catalog](skills/catalog.json) declares 29 active skill entry points. The redundant ARS writing adapter was removed from the source tree; its history and attribution remain in Git. Its retired name still prevents installation and identifies stale installations. Skills are selected by deliverable; there is no mandatory end-to-end autonomous pipeline.
 

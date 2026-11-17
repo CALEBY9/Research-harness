@@ -1,6 +1,6 @@
 ---
 name: nature-decision
-description: Help the user make real decisions in life, learning, career, investment, resource allocation and research, combining a structured compare-then-recommend procedure with source-grounded frameworks distilled from leading thinkers. Use when the user asks 决策建议、该不该、要不要、值不值得、帮我选、帮我决定、人生或学习取舍、投资决策思路、科研资源分配、名家视角科研取舍、多视角决策、用大牛智慧帮我选择, or asks "should I...", "which option...", "is it worth...", or weighs trade-offs between concrete alternatives. Do NOT use for standalone judgments of scientific value, novelty or mechanism credibility (nature-scientific-insight's role), for distilling a new thinker's framework (nature-scholar-distiller), or for plain verifiable factual lookups.
+description: Help the user make real decisions in life, learning, career, investment, resource allocation and research, combining a structured compare-then-recommend procedure with source-grounded frameworks distilled from leading thinkers. Use when the user asks 决策建议、该不该、要不要、值不值得、帮我选、帮我决定、人生或学习取舍、投资决策思路、科研资源分配、名家视角科研取舍、多视角决策、用大牛智慧帮我选择, or asks "should I...", "which option...", "is it worth...", or weighs trade-offs between concrete alternatives. Do NOT use for standalone judgments of scientific value, novelty or mechanism credibility (nature-scientific-insight's role), for distilling a writer's style DNA (writing-dna-skill), or for plain verifiable factual lookups.
 ---
 
 # 跨领域决策智囊
@@ -24,9 +24,9 @@ an endorsement, or a claim that this assistant is omniscient.
   requests such expert-derived perspectives for the actual decision.
   When an explicitly requested decision also needs such a scientific judgment,
   reuse an existing judgment or seek that owner's input for the actual gap.
-- `nature-scholar-distiller` produces a new framework from public sources when
-  the user asks to study or add another person; this skill applies relevant
-  frameworks to an actual choice. If a one-off request names someone without a
+- `writing-dna-skill` distills a new writer's or account's Writing DNA from a
+  public corpus when the user asks to study another author's style; this skill
+  applies relevant frameworks to an actual choice. If a one-off request names someone without a
   bundled card, check that person's primary public record for the decision at
   hand (papers, authored essays or letters, official talks), say what was and
   was not checked, and treat a pattern seen in only one source context as a

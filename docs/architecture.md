@@ -115,7 +115,7 @@ flowchart TB
 | 研究价值、创新性、方法价值、证据强度、主张选择与研究去留判断 | `nature-scientific-insight` | 复用已有原文与分析；建议改变问题或核心主张交给作者决定 |
 | 对 idea、手稿或交付作品提出最强有据反对意见 | `ai-skeptic`（AI怀疑者） | 按需提供质疑、影响和解除条件；不自动增加评审轮次，科学取舍与正式审稿保留原分工 |
 | 对生活、学习、投资、职业和跨领域资源选择提供决策建议 | `nature-decision` | 直接应用内置的公开资料蒸馏卡，比较选项、风险与反转条件；保留个人隐私和用户决定权，纯科研判断默认仍由 `nature-scientific-insight` 负责，明确要求名家视角时使用本技能 |
-| 从公开材料提炼新的学者或公众人物判断框架 | `nature-scholar-distiller` | 提供可核查的来源、事实与有限推断；具体决策按需交给 `nature-decision`，不模拟名人或声称已实现自动个人记忆 |
+| 从公开语料蒸馏作者或账号的可复用写作 DNA（≥20 篇完整文章） | `writing-dna-skill` | 六层产物（语言/结构/选题/素材/认知/视觉）+ 中英模板；写作前必读全部分层产物和 5 篇相关原文，收尾用 `lieflat-less-ai-tone` 清理 AI 痕迹；PolyForm NC 非商业许可 |
 | 论文、学位论文章节与论证重构 | `nature-writing` | `nature-proposal-writer` 只负责 proposal、开题与研究计划 |
 | 已有文本的润色、翻译与同论证压缩 | `nature-polishing` | 不另选科学主线或改变证据使用；纯排版由 `nature-paper-format` 负责 |
 | 投稿图件设计、渲染与审查 | `nature-figure` | 核验数据直接绘制；新计算由 `nature-data-analysis` 完成，同一图只使用一个渲染流程 |

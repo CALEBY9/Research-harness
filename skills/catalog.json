@@ -23,15 +23,16 @@
     "nature-research-discovery",
     "nature-response",
     "nature-reviewer",
-    "nature-scholar-distiller",
     "nature-scientific-insight",
     "nature-shared",
     "nature-statistics",
     "nature-writing",
-    "research-agent"
+    "research-agent",
+    "writing-dna-skill",
+    "lieflat-less-ai-tone"
   ],
   "inactive": ["ars-academic-writing"],
   "shared": ["nature-shared", "shared-references"],
-  "support_files": ["LICENSE", "THIRD_PARTY_NOTICES.md", "skills/NATURE_LICENSE"],
+  "support_files": ["LICENSE", "THIRD_PARTY_NOTICES.md", "skills/NATURE_LICENSE", "skills/writing-dna-skill/LICENSE", "skills/writing-dna-skill/NOTICE"],
   "exclude": ["skills/nature-figure/assets/figures4papers"]
 }

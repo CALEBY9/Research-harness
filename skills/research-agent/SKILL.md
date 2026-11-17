@@ -74,9 +74,9 @@ source-grounded perspectives. Honor an explicit request for that skill or for
 named experts' perspectives on a scientific choice. A standalone scientific
 value, novelty, mechanism or claim judgment otherwise remains with
 `nature-scientific-insight` by default; reuse it for a specific scientific gap
-within a broader or expert-lens decision when needed. `nature-scholar-distiller`
-owns extracting a reusable framework for a new person from public sources; a
-one-off "what would X do" question stays with `nature-decision`, which does a
+within a broader or expert-lens decision when needed. `writing-dna-skill`
+owns distilling a new author's or account's reusable Writing DNA from a public
+corpus of at least 20 complete articles; a one-off "what would X do" question stays with `nature-decision`, which does a
 bounded source check and creates no persistent card. Do not treat either skill
 as an automatic personal-data reader or a licensed professional adviser.
 
@@ -142,7 +142,7 @@ needs a bounded reread before its evidence is used.
 | Repair manuscript formatting without changing its science | `nature-paper-format` |
 | Use selected studies to develop the present manuscript's argument | `nature-writing` with source-grounded synthesis support; original sources support the present task |
 | Compare actual life, learning, investment, career or cross-domain resource choices using sourced expert perspectives | `nature-decision`; use relevant bundled cards, conditional recommendations and proportionate privacy and risk boundaries |
-| Distill a new scholar's or public figure's documented work into a reusable framework | `nature-scholar-distiller`; distinguish public evidence from interpretation and transfer limits |
+| Distill an author's or publication's writing style into a reusable Writing DNA from a 20-plus-article corpus | `writing-dna-skill`; read all layered products and 5 raw source articles before writing; finish with `lieflat-less-ai-tone` |
 | Draft a manuscript-grounded conceptual image prompt | `nature-figure`, conceptual-prompts mode |
 
 These are task-specific alternatives, not mandatory stages. Scientific drafting

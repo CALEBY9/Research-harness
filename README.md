@@ -51,7 +51,7 @@ python -X utf8 -B scripts/harness.py check --target ~/.agents/skills
 | 论文正文与论证重构、润色与学术去 AI 味、格式整理 | nature-writing、nature-polishing、nature-paper-format |
 | 开题与研究计划、模拟审稿、审稿回复 | nature-proposal-writer、nature-reviewer、nature-response |
 | 本地文献库接入与周期文献追踪 | nature-literature-kb、nature-literature-pipeline（需配置相应服务） |
-| 请求的怀疑性批评、跨领域决策、公开学者框架蒸馏 | ai-skeptic、nature-decision、nature-scholar-distiller |
+| 请求的怀疑性批评、跨领域决策、写作风格 DNA 蒸馏 | ai-skeptic、nature-decision、writing-dna-skill |
 
 完整分工见[技能功能说明](docs/skill_function_audit.md)，ARS 与 Nature 的边界见[协作说明](docs/ars_nature_workflow.md)。中文通用编辑由 humanizer-zh 提供；nature-shared 与 shared-references 提供共享资源。
 

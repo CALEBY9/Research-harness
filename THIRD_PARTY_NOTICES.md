@@ -101,6 +101,23 @@ unrestricted Apache-2.0 package. Review the selected components before reuse.
 - `openspec/schemas/research-task` and Research Agent's OpenSpec reference are
   local research adaptations; they are not upstream scientific validation claims.
 
+## Writing DNA skill
+
+- `skills/writing-dna-skill/` and `skills/lieflat-less-ai-tone/` are vendored from
+  https://github.com/larashero3-dotcom/writing-dna-skill (default branch `main`,
+  integrated 2026-11-17).
+- Upstream copyright (c) 2026 larashero3-dotcom. License: PolyForm Noncommercial
+  1.0.0, preserved at `skills/writing-dna-skill/LICENSE` with the upstream
+  `NOTICE`. Not Apache-2.0 and not MIT.
+- Permitted here for noncommercial research use and noncommercial redistribution.
+  Commercial writing services or paid product integration require the separate
+  lieflat.work license described in the upstream README.
+- Local modification: `lieflat-less-ai-tone` was promoted from the upstream nested
+  `skills/lieflat-less-ai-tone/` to a top-level skill, and the reference in
+  `writing-dna-skill/SKILL.md` section 6.3 was updated accordingly. An
+  `agents/openai.yaml` metadata file was added for `lieflat-less-ai-tone`.
+  It replaced the former `nature-scholar-distiller` skill on 2026-11-17.
+
 ## Local adapter terms
 
 Local research adapters and the router come from the user's existing installation.

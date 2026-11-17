@@ -67,7 +67,7 @@ description: Evaluate a research idea, phenomenon or claim to decide its scienti
 | 结果尚未计算或尚未整理解释 | `nature-data-analysis`，按需选择计算或已完成结果解释模式 |
 | 数据、数字、代码或来源的可靠性存在具体疑问 | `nature-evidence-audit`；完整模拟审稿报告用 `nature-reviewer` |
 | 已获作者认可的判断需要转为正文或图件 | `nature-writing` 或 `nature-figure` |
-| 已有公开学者判断框架与当前问题相关 | 使用 `nature-scholar-distiller` 的有来源产物，回到原文核查适用性 |
+| 已有公开蒸馏产物（如写作 DNA）与当前问题相关 | 使用 `writing-dna-skill` 的有来源产物，回到原文核查适用性 |
 
 从实际安装目录和可用工具解析支持技能；不假定 Nature 与本地技能位于同一根目录。
 支持能力是具体证据缺口的工具，不是所有判断的必经步骤。复用有效证据时不重复
