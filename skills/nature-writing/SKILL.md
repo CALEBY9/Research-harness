@@ -19,6 +19,11 @@ submission-intended prose, Codex can write ordinary/non-submission text, and Cla
 is optional high-value story support. Preserve that preset when a connection is
 unavailable: prepare the affected handoff without claiming an external call.
 
+For external drafting, load the selected guidance below and include its relevant
+writing decisions in the actual handoff, following the shared collaboration
+policy. The external writer cannot see skills loaded by the host. Carry forward
+the accepted argument, section role, source-linked results and author voice.
+
 
 Initial research frameworks, outline-only requests and pre-drafting argument
 blueprints use `academic-research-suite` (ARS). Reuse an accepted ARS framework

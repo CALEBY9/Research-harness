@@ -2,9 +2,12 @@
 import importlib.util
 import json
 import os
+import subprocess
+import sys
 from pathlib import Path
 import tempfile
 import threading
+from types import SimpleNamespace
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from unittest.mock import patch
@@ -163,6 +166,99 @@ class BridgeTests(unittest.TestCase):
         self.config["roles"]["story"] = {"provider": "local", "model": "claude-fixture"}
         self.call()
         self.assertEqual([x[3]["model"] for x in self.calls], ["gemini-fixture"])
+
+    def test_cli_override_records_change_without_modifying_config(self):
+        path = self.root / "models.json"
+        original = json.dumps(self.config)
+        path.write_text(original, encoding="utf-8")
+        run = subprocess.run(
+            [sys.executable, "-I", "-S", "-B", str(Path(bridge.__file__)),
+             "--config", str(path), "call", "--role", "writer",
+             "--instruction-file", str(self.instruction), "--evidence", str(self.evidence),
+             "--output", str(self.root / "run"), "--model-override", "alternate-fixture",
+             "--override-reason", "Authorized replacement for unavailable configured model"],
+            capture_output=True, text=True, encoding="utf-8", timeout=10)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        saved = json.loads((self.root / "run/result.json").read_text(encoding="utf-8"))
+        self.assertEqual(saved["configured_model"], "gemini-fixture")
+        self.assertEqual(saved["requested_model"], "alternate-fixture")
+        self.assertTrue(saved["model_override_applied"])
+        self.assertIn("Authorized replacement", saved["override_reason"])
+        self.assertEqual(self.calls[0][3]["model"], "alternate-fixture")
+        self.assertEqual(len(self.calls), 1)
+        self.assertEqual(path.read_text(encoding="utf-8"), original)
+
+    def test_incomplete_override_fails_before_network_and_output(self):
+        for model, reason in (("alternate", None), (None, "reason"), (" ", "reason"), ("alternate", " ")):
+            with self.subTest(model=model, reason=reason), self.assertRaises(bridge.BridgeError):
+                self.call(model_override=model, override_reason=reason)
+        self.assertFalse((self.root / "run").exists())
+        self.assertEqual(self.calls, [])
+
+    def test_reported_usage_is_not_inferred_from_visible_characters(self):
+        self.reply["usage"]["completion_tokens"] = 900
+        result = self.call()
+        self.assertEqual(result["usage"]["completion_tokens"], 900)
+        self.assertIsNone(result["reported_reasoning_tokens"])
+        self.assertEqual(result["visible_char_count"], len("均值为 4.5 mg/L。"))
+        self.assertEqual(result["visible_nonspace_char_count"], len("均值为4.5mg/L。"))
+        self.assertEqual(result["status"], "AWAITING_HOST_REVIEW")
+
+    def test_reasoning_count_is_saved_only_when_provider_reports_it(self):
+        self.reply["usage"]["completion_tokens_details"] = {"reasoning_tokens": 7}
+        self.assertEqual(self.call()["reported_reasoning_tokens"], 7)
+
+    def test_existing_cpa_credentials_work_without_copying_or_changing_config(self):
+        path = self.root / "cpa.yaml"
+        original = json.dumps({"port": self.server.server_port, "api-keys": [self.secret]})
+        path.write_text(original, encoding="utf-8")
+        provider = self.config["providers"]["local"]
+        provider.pop("api_key_env")
+        provider["cpa_config_file"] = str(path)
+        # JSON is a YAML subset; isolate optional parser dependency in stdlib CI.
+        parser = SimpleNamespace(safe_load=json.loads, YAMLError=ValueError)
+        with patch.dict(sys.modules, {"yaml": parser}):
+            result = self.call()
+        self.assertEqual(result["status"], "AWAITING_HOST_REVIEW")
+        self.assertEqual(self.calls[0][2], "Bearer " + self.secret)
+        self.assertEqual(path.read_text(encoding="utf-8"), original)
+        for p in (self.root / "run").iterdir():
+            self.assertNotIn(self.secret, p.read_text(encoding="utf-8"))
+
+    def test_cpa_remote_endpoint_is_rejected_before_reading_credentials(self):
+        self.config["providers"]["local"] = {"base_url": "https://example.invalid/v1",
+                                             "cpa_config_file": "must-not-open.yaml"}
+        with patch.object(Path, "read_text", side_effect=AssertionError("credential file read")):
+            with self.assertRaisesRegex(bridge.BridgeError, "loopback"):
+                bridge.provider_settings(self.config, "local")
+        self.assertEqual(self.calls, [])
+
+    def test_cpa_port_mismatch_and_invalid_key_list_fail_before_network(self):
+        path = self.root / "cpa.yaml"
+        provider = self.config["providers"]["local"]
+        provider.pop("api_key_env")
+        provider["cpa_config_file"] = str(path)
+        parser = SimpleNamespace(safe_load=json.loads, YAMLError=ValueError)
+        for port, keys in ((self.server.server_port + 1, [self.secret]),
+                           (self.server.server_port, self.secret)):
+            path.write_text(json.dumps({"port": port, "api-keys": keys}), encoding="utf-8")
+            with patch.dict(sys.modules, {"yaml": parser}), self.assertRaises(bridge.BridgeError):
+                self.call()
+        self.assertEqual(self.calls, [])
+        self.assertFalse((self.root / "run").exists())
+
+    def test_cli_provider_names_need_no_credentials_or_network(self):
+        path = self.root / "models.json"
+        path.write_text(json.dumps(self.config), encoding="utf-8")
+        env = dict(os.environ)
+        env.pop("TEST_BRIDGE_KEY", None)
+        run = subprocess.run(
+            [sys.executable, "-I", "-S", "-B", str(Path(bridge.__file__)),
+             "--config", str(path), "providers"],
+            capture_output=True, text=True, encoding="utf-8", env=env, timeout=10)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(json.loads(run.stdout)["providers"], ["local"])
+        self.assertEqual(self.calls, [])
 
 
 if __name__ == "__main__":

@@ -16,6 +16,12 @@ For experiment execution, follow the experiment-bridge roles in
 Use the selected question, approved plan, data and compute budget. Run the
 smallest executable case and relevant baseline first, inspect actual outputs,
 then expand within scope. Keep model-written code and claimed execution separate.
+For simulation or observation-regime comparisons, verify the planned estimand
+against the actual generated series and analysis columns. Keep latent truth,
+observations and spliced records distinct; use the same time window to isolate
+a claimed measurement effect. A synthetic driver must affect the generated
+outcome to test its recovery. Check the decisive contrast by a second calculation
+or known-answer case before using it in figures or prose.
 Return results and failures to the idea/plan owner; do not silently change the
 question, metric, split or interpretation to improve a benchmark. Benchmark
 optimization applies only where benchmark performance addresses the research goal.

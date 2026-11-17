@@ -28,6 +28,19 @@ Do not inflate the plan to pre-empt every hypothetical reviewer concern. Keep
 necessary controls, leakage checks, uncertainty and adverse results. A negative
 pilot informs the idea; it is not a reason to tune until the preferred story appears.
 
+When a pilot tests measurement changes or competing mechanisms, check that the
+generated/observed series actually implement the stated comparison: specify each
+variable, observation method, time window and reference; compare trends over the
+same window when attributing differences to a measurement change. Distinguish
+simulation parameters from the realized sample. For event attribution, check the
+direction and sampling resolution of time lags, and whether a baseline makes any
+classification true by construction. Carry material changes to input assumptions
+forward explicitly; do not treat coincident events alone as causal proof.
+If a simulation claims to test mechanism discrimination, vary the competing
+drivers in the outcome-generating process; adding a driver only to an auxiliary
+measurement can test false attribution, not recovery of that mechanism. Distinct
+endpoints or instruments need a justified measurement link before pooling them.
+
 Reuse existing data/source audits and fill only gaps that affect the plan. External API retrieval contracts are needed only when that access path is part of the evidence.
 
 Then write down the claims that must be defended:

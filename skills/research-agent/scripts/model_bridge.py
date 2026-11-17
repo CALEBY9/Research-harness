@@ -20,6 +20,9 @@ ROLE_INSTRUCTIONS = {
         "do not repeat defensive disclaimers or turn editing instructions into prose. "
         "Preserve numbers, units, citation support, scope, causal strength and necessary "
         "uncertainty. Do not invent references, results, significance or mechanisms. "
+        "A source's 'verified' label is not proof. If supplied facts materially "
+        "contradict each other, return a brief evidence issue for the coordinator "
+        "instead of inventing a reconciliation or embedding the issue in manuscript prose. "
         "Return only the requested text, without a work log or verification claims."
     ),
     "idea_peer": (
@@ -66,7 +69,10 @@ def provider_settings(config, name):
     provider = config["providers"].get(name)
     if not isinstance(provider, dict):
         raise BridgeError("Requested provider is not configured.")
-    base = provider.get("base_url", "").rstrip("/")
+    base = provider.get("base_url", "")
+    if not isinstance(base, str):
+        raise BridgeError("base_url must be a URL string.")
+    base = base.rstrip("/")
     url = urlsplit(base)
     if (not url.hostname or url.username or url.password or url.query or url.fragment
             or url.scheme not in {"http", "https"}):
@@ -79,23 +85,26 @@ def provider_settings(config, name):
     if bool(env_name) == bool(cpa_path):
         raise BridgeError("Select exactly one credential reference: api_key_env or cpa_config_file.")
     if env_name:
+        if not isinstance(env_name, str):
+            raise BridgeError("api_key_env must name an environment variable.")
         key = os.environ.get(env_name, "")
     else:
-        # Optional local CPA integration; ordinary environment-based use is stdlib-only.
+        # Existing local CPA configuration is optional; no credential is copied.
+        if not local:
+            raise BridgeError("Existing CPA credentials may only be used with a loopback endpoint.")
         try:
             import yaml
         except ImportError as error:
             raise BridgeError("CPA YAML access needs PyYAML in this interpreter; or use api_key_env.") from error
         try:
             cpa = yaml.safe_load(Path(cpa_path).expanduser().read_text(encoding="utf-8-sig"))
-            keys = cpa["api-keys"]
-            key = keys[0]
-        except (OSError, KeyError, IndexError, TypeError, yaml.YAMLError) as error:
+            if not isinstance(cpa, dict) or not isinstance(cpa.get("api-keys"), list) or not cpa["api-keys"]:
+                raise BridgeError("Existing CPA configuration needs a nonempty api-keys list.")
+            if url.port != cpa.get("port"):
+                raise BridgeError("CPA port and configured base_url disagree.")
+            key = cpa["api-keys"][0]
+        except (OSError, TypeError, ValueError, yaml.YAMLError) as error:
             raise BridgeError("Cannot read the existing CPA client key; configuration unchanged.") from error
-        if not local:
-            raise BridgeError("Existing local CPA credentials may only be sent to a loopback endpoint.")
-        if url.port != cpa.get("port"):
-            raise BridgeError("CPA port and configured base_url disagree.")
     if not isinstance(key, str) or not key.strip():
         raise BridgeError("Credential reference is empty or unavailable; no request sent.")
     timeout = provider.get("timeout_seconds", 180)
@@ -151,13 +160,20 @@ def save_result(directory, result):
         json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def run_call(config, role_name, instruction_file, evidence_files, output, token_limit=None):
+def run_call(config, role_name, instruction_file, evidence_files, output, token_limit=None,
+             model_override=None, override_reason=None):
     role = config["roles"].get(role_name)
     if role_name not in ROLE_INSTRUCTIONS or not isinstance(role, dict):
         raise BridgeError("Role is not configured. The host handles unconfigured research roles.")
     model = role.get("model")
     if not isinstance(model, str) or not model.strip():
         raise BridgeError("Set an exact model ID for the role before calling it.")
+    configured_model = model
+    if model_override is not None or override_reason is not None:
+        if (not isinstance(model_override, str) or not model_override.strip()
+                or not isinstance(override_reason, str) or not override_reason.strip()):
+            raise BridgeError("A model override requires both a model ID and an explicit reason.")
+        model = model_override.strip()
     limit = token_limit if token_limit is not None else role.get("max_output_tokens", 4096)
     if type(limit) is not int or not 1 <= limit <= 32768:
         raise BridgeError("Output token limit must be an integer between 1 and 32768.")
@@ -180,6 +196,9 @@ def run_call(config, role_name, instruction_file, evidence_files, output, token_
     output.mkdir(parents=True, exist_ok=False)
     (output / "request.md").write_text(system + "\n\n" + prompt, encoding="utf-8")
     result = {"status": "DISPATCHING", "role": role_name, "provider": role["provider"],
+              "configured_model": configured_model,
+              "model_override_applied": model_override is not None,
+              "override_reason": override_reason.strip() if override_reason is not None else None,
               "requested_model": model, "reported_model": None, "bridge_attempts": 1,
               "max_output_tokens": limit, "account_quota_remaining": None,
               "evidence_files": [str(p.resolve()) for p in evidence_files],
@@ -205,6 +224,11 @@ def run_call(config, role_name, instruction_file, evidence_files, output, token_
         usage = data.get("usage", {})
         result["usage"] = {k: usage[k] for k in ("prompt_tokens", "completion_tokens", "total_tokens")
                            if isinstance(usage, dict) and type(usage.get(k)) is int}
+        details = usage.get("completion_tokens_details") if isinstance(usage, dict) else None
+        reasoning = details.get("reasoning_tokens") if isinstance(details, dict) else None
+        result["reported_reasoning_tokens"] = reasoning if type(reasoning) is int and reasoning >= 0 else None
+        result["visible_char_count"] = len(content)
+        result["visible_nonspace_char_count"] = sum(not c.isspace() for c in content)
         result["finish_reason"] = finish if isinstance(finish, str) else None
         filename = "response.md" if finish == "stop" else "partial_response.md"
         (output / filename).write_text(content, encoding="utf-8")
@@ -225,6 +249,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("providers", help="List configured provider names without reading credentials or using the network")
     listing = sub.add_parser("models", help="Read model IDs without generating text")
     listing.add_argument("--provider", required=True)
     call = sub.add_parser("call", help="Make exactly one external model request")
@@ -233,14 +258,19 @@ def main():
     call.add_argument("--evidence", action="append", required=True, type=Path)
     call.add_argument("--output", required=True, type=Path)
     call.add_argument("--max-output-tokens", type=int)
+    call.add_argument("--model-override", help="Explicit model ID for this call only; requires --override-reason")
+    call.add_argument("--override-reason", help="Reason for the authorized model change; saved with the call")
     args = parser.parse_args()
     try:
         config = read_config(args.config.expanduser())
-        if args.command == "models":
+        if args.command == "providers":
+            result = {"status": "PROVIDERS_LISTED", "providers": list(config["providers"])}
+        elif args.command == "models":
             result = model_list(config, args.provider)
         else:
             result = run_call(config, args.role, args.instruction_file, args.evidence,
-                              args.output, args.max_output_tokens)
+                              args.output, args.max_output_tokens,
+                              args.model_override, args.override_reason)
     except BridgeError as error:
         print(json.dumps({"status": "FAILED", "error": str(error)}, ensure_ascii=False))
         return 1

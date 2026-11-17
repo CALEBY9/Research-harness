@@ -51,8 +51,9 @@ Research Agent 先按[协作规则](../skills/nature-shared/core/model-collabora
 完整安装已包含 `research-agent/scripts/model_bridge.py`。按
 [连接说明与配置示例](../skills/research-agent/references/model-bridge.md)在本机建立
 `~/.config/research-agent/models.json`，然后先运行 `models` 查询实际模型，再用
-`call` 发送明确授权的材料。默认环境变量凭据方式只需 Python 标准库；可选的
-现有 CPA YAML 凭据读取复用当前 Python 中的 PyYAML，不复制密钥、不修改 CPA 配置。
+`call` 发送明确授权的材料。环境变量凭据方式只需 Python 标准库；现有 CPA
+文件引用方式可继续使用，需当前 Python 已安装 PyYAML，不复制凭据。先用 `providers`
+查看实际提供方名称，文档示例 `gateway` 不要求本机采用同名配置。
 
 桥接每次只请求一个角色，Claude 不自动参与，失败不自动重试或换模型。
 返回 `AWAITING_HOST_REVIEW` 后，Research Agent 读取返回稿并继续事实核对和交付，
