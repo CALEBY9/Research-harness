@@ -61,13 +61,15 @@ exact journal's policy when submission eligibility is at issue; an internal
 draft is not certified for submission.
 
 Honor a user-specified provider. Otherwise use the current available authorized
-image capability and follow its instructions. A generic Image 2 or AI-image
+image capability (e.g., Antigravity native `image-generator` subagent or Codex
+`imagegen`) and follow its instructions. A generic Image 2 or AI-image
 request does not select OpenRouter. Read
 [OpenRouter generation guidance](references/openrouter-image-generation.md)
 and use `scripts/generate_openrouter_schematic.py` only when OpenRouter was
-explicitly selected for the task or already bound by its authorized project
-workflow. If that provider is unavailable, report the blocker rather than
-silently switching services or uploading unpublished material.
+explicitly selected for the task, `OPENROUTER_API_KEY` is configured, or it is
+already bound by its authorized project workflow. If that provider is
+unavailable, report the blocker rather than silently switching services or
+uploading unpublished material.
 
 ## Plotting and figure-assembly protocol
 
@@ -151,4 +153,3 @@ corpus or from the visual-style examples in this skill.
 - The static layer is versioned and reviewable. The backend gate is now explicit in the manifest rather than buried in prose.
 - The dynamic layer loads the selected mode's resources. A backend quick-start enters context only when plotting requires it; deeper references load only when needed.
 - The router itself is short on purpose. Update fragments and references, not this file, when adding scope.
-- This structure mirrors `nature-writing`, `nature-polishing`, `nature-reader`, and `nature-paper2ppt`.

@@ -1,6 +1,6 @@
 # Explicit multi-review mode
 
-Load only when multiple reviewer reports are requested. This mode does not authorize subagents; preserve the isolation/fallback and evidence rules below. For an ordinary review use `../SKILL.md`.
+Load only when multiple reviewer reports are requested. Preserve strict context isolation between reviewers as specified below. For an ordinary review use `../SKILL.md`.
 
 # Nature Reviewer Assessment Skill
 
@@ -30,7 +30,6 @@ response. If the user wants rebuttal writing, route to `nature-response`.
   instead of inventing one.
 - Keep the critique intellectually sharp but professionally phrased; severity comes from impact
   on the manuscript's case, not from hostile wording.
-- Avoid em dashes, en dashes, and colons as routine prose punctuation throughout reviewer reports and synthesis. Prefer a new sentence, comma, semicolon, parentheses, or a short heading followed by a new line. Retain ordinary hyphens in standard compound terms and stable IDs such as `R1-M1`. Preserve punctuation in source-faithful titles, quotations, formulas, identifiers, URLs, times, and required machine-readable syntax when changing it would be inaccurate.
 - Distinguish clearly between what is supported, what is weak, and what is not assessable from the provided material.
 - For a versioned manuscript, claim-licensing dispute, or readiness decision,
   load `../../nature-shared/core/evidence-authority.md`. Do not infer authority
@@ -64,11 +63,7 @@ If the provided material is partial, perform a bounded review and mark the asses
 8. Generate `Cross-review synthesis (post-review; not shown to reviewers)` with consensus blocking concerns, other major concerns, the minor-revision checklist, and genuine differences in emphasis or judgment.
 9. Run QA for reviewer isolation, severity calibration, blocking calibration, evidence anchoring, groundedness, coverage, role boundaries, and non-invention. Overlap is measured only after freezing and must never trigger retroactive rewriting of individual reports.
 
-Delegation is not implied by selecting this skill. Use subagents only when the
-user explicitly authorizes delegation and the active instruction layer permits
-it. Otherwise generate one frozen reviewer report per separate invocation, or
-state that mutual blindness cannot be guaranteed and provide a bounded
-single-context review. Never label shared-context output as mutually blind.
+When the user requests multiple independent reviewer reports and the active host supports isolated subagents, dispatch one isolated subagent per reviewer using the immutable review packet and emphasis brief. If the host cannot isolate contexts or delegation is disallowed, generate one frozen reviewer report per separate invocation, or explicitly disclose that mutual blindness cannot be guaranteed and provide a bounded single-context review. Never label shared-context output as mutually blind.
 
 ## Output format
 
@@ -138,7 +133,6 @@ Risk / unsupported claims
 - Do not build or distribute a shared concern ledger before individual reports are frozen.
 - Do not rewrite independent reports after comparison merely to reduce duplication or create artificial disagreement.
 - Do not call reports mutually blind when they were generated in a shared context without an explicit limitation notice.
-- Do not use dash punctuation or colons as habitual sentence connectors when clearer punctuation, headings, or sentence boundaries work.
 - Do not invent experiments, validations, controls, citations, figure details, line numbers, or prior-work distinctions not present in the input.
 - Do not silently turn reviewer assessment into author rebuttal drafting.
 - Do not present the review as an editorial decision letter.

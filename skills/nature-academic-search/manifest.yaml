@@ -12,7 +12,8 @@ description: >
 # static/fragments/, which would break those internal links. nature-academic-
 # search does not use the prose-oriented nature-shared layer.
 
-always_load:
+always_load: []
+remote_lookup_resources:
   - static/core/tools.md
   - static/core/routing-and-ops.md
 

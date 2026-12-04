@@ -11,7 +11,7 @@ This skill routes literature through lawful open-access, publisher-API, CNKI ins
 
 Verified routes are examples, not defaults. Every institution should start from the user's actual library resource URL, because resource portals, CAS callbacks, EZproxy, WebVPN, IP-authenticated database pages, and database detail pages reveal the live authorization path more reliably than a school name.
 
-> **SI confirmation gate.** Resolve SI choice before any download: reuse this batch's explicit SI or 正文-only request; otherwise ask once, grouping any unresolved output-folder or browser-fallback authorization with it. Run with exactly one of `--si` or `--no-si`; neither flag means `si_confirmation_required` and no output directory is created.
+> **SI default policy.** Default to `--no-si` (main article only) when the user asks to download papers without mentioning Supporting Information or deep archival. Only ask once (`是否同时下载这些文献的 Supporting Information（SI，补充材料）？`) or pass `--si` when the user mentions SI/supplements, requests a complete archival package, or gives an explicit SI preference. Run `batch_download.mjs` with `--no-si` or `--si`.
 
 > **Main workflow.** Normalize the DOI/title and identify language and publisher before routing. Chinese literature always uses CNKI. For English Elsevier, Springer Nature, and IEEE articles with usable provider credentials, try the publisher API first and do not require an OA determination after a successful API download. If that API attempt fails, automatically check legitimate OA sources. Other English publishers check OA first, then use the institutional Web Access route when OA is unavailable.
 
@@ -38,13 +38,7 @@ Verified routes are examples, not defaults. Every institution should start from 
 
 ## Download Intake and First-Run Configuration
 
-For every download request, first establish the paper list and ask:
-
-```text
-是否同时下载这些文献的 Supporting Information（SI，补充材料）？
-```
-
-Do metadata lookup before this question only when needed to identify the requested papers. Do not download files until the answer is known. Configure a library only when the selected route is CNKI or Web Access. Configure a publisher API only when the selected English article belongs to Elsevier, Springer Nature, or IEEE; an OA determination is not required before trying a configured provider API.
+For every download request, establish the paper list first. Default to main text (`--no-si`) unless the user requests Supporting Information/supplements or a full archival bundle (in which case confirm `--si` vs `--no-si`). Do metadata lookup when needed to identify the requested papers. Configure a library only when the selected route is CNKI or Web Access. Configure a publisher API only when the selected English article belongs to Elsevier, Springer Nature, or IEEE; an OA determination is not required before trying a configured provider API.
 
 ### Paid Library Resource Configuration
 
@@ -182,22 +176,15 @@ For the paid-library branch, confirm these conditions:
 
 1. The browser that holds the user's library/database login state is open on the user's machine.
 2. The school configuration exists and is valid.
-   - Run `python3 scripts/configure_school.py show`.
-   - If missing, run `python3 scripts/configure_school.py preset "<school name>"` or guide the user through `src/wizard.py`.
+   - Run `python scripts/configure_school.py show` (use `python3` on POSIX).
+   - If missing, ask the user for their library resource URL or run `src/wizard.py` to initialize `~/.config/lit-dl/school.json` (`schools.yaml` ships empty with no built-in presets).
 3. The user has personally logged in to their institution/library route in that same browser, and can reach the library aggregation service, target database, or discovery entry.
 4. The browser-control path can reuse that same logged-in browser profile.
    - For Chrome CDP, ask the user to open `chrome://inspect/#remote-debugging` and enable remote debugging for the current browser instance.
    - If CDP attaches to a stale browser, a temporary profile, or a different browser, use a browser-control channel that can reuse the user's active session instead of launching a new profile.
-5. The environment can run Node.js 22+.
-   - Try `node --version`.
-   - If `node` is not on PATH in Codex Desktop, try `%LOCALAPPDATA%\OpenAI\Codex\bin\node.exe`.
-6. The environment can run Python 3 for configuration and PDF text verification.
-   - Try `python3 --version`.
-   - Install Python helpers with `pip install -r requirements.txt` when needed.
-7. The web-access CDP proxy is available or can be started.
-   - Typical Claude Code path: `%USERPROFILE%\.claude\skills\web-access-main\scripts\check-deps.mjs`.
-   - Typical shared agent path: `%USERPROFILE%\.agents\skills\web-access-main\scripts\check-deps.mjs`.
-   - In Codex-only setups also check `%USERPROFILE%\.codex\skills\web-access-main\scripts\check-deps.mjs`.
+5. The environment can run Node.js 22+ (`node --version`).
+6. The environment can run Python 3 (`python --version` on Windows, `python3 --version` on POSIX) for configuration and PDF text verification; install helpers with `pip install -r requirements.txt` when needed.
+7. Route availability check: OA and publisher-API downloads run standalone without CDP. CNKI, Web Access, and browser-based SI routes additionally require the external `web-access-main` CDP proxy (`scripts/check-deps.mjs` under `.agents\skills\`, `.claude\skills\`, or `.codex\skills\`); if `web-access-main` is not installed on this host, OA and publisher-API routes still work normally while browser-CDP routes are unavailable until installed.
 8. The user has specified or approved the target output folder for this batch.
 
 If Claude Code says this skill is not installed, install or copy it to:
@@ -279,16 +266,13 @@ On Windows PowerShell:
 
 ```powershell
 $node = "node"
-if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
-  $node = "$env:LOCALAPPDATA\OpenAI\Codex\bin\node.exe"
-}
 $checkDepsCandidates = @(
-  "$env:USERPROFILE\.claude\skills\web-access-main\scripts\check-deps.mjs",
   "$env:USERPROFILE\.agents\skills\web-access-main\scripts\check-deps.mjs",
+  "$env:USERPROFILE\.claude\skills\web-access-main\scripts\check-deps.mjs",
   "$env:USERPROFILE\.codex\skills\web-access-main\scripts\check-deps.mjs"
 )
 $checkDeps = $checkDepsCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
-if (-not $checkDeps) { throw "web-access-main/scripts/check-deps.mjs not found" }
+if (-not $checkDeps) { throw "web-access-main/scripts/check-deps.mjs not installed (OA/API routes still work standalone)" }
 & $node $checkDeps
 ```
 

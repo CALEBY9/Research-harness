@@ -5,7 +5,7 @@ choice among contributions or scientific mainlines belongs to `nature-scientific
 resolved through the installed skill catalogue; Nature remains the writing owner.
 Reuse that skill's current assessment, or its relevant criteria when a consequential
 scientific choice remains open. This reference translates the supported question
-and evidence into prose; it does not load ARS or repeat an accepted judgment.
+and evidence into prose; it does not restart broad topic scoping or repeat an accepted judgment.
 
 ## Begin with what is actually measured
 

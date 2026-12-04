@@ -102,12 +102,15 @@ def audit(
     card: str,
     bundle: dict[str, Any] | None,
     locator_mode: str,
+    partial: bool = False,
 ) -> dict[str, Any]:
     findings: list[dict[str, Any]] = []
     sections = SECTION_RE.findall(card)
     expected = [f"{number:02d}" for number in range(1, 17)]
 
-    if sections == expected:
+    if partial and sections and sections == [number for number in expected if number in sections]:
+        findings.append(finding("pass", "sections", "Selected sections are in schema order."))
+    elif sections == expected:
         findings.append(finding("pass", "sections", "Sections 01-16 are present in order."))
     else:
         findings.append(
@@ -128,7 +131,8 @@ def audit(
     else:
         findings.append(finding("pass", "forbidden_sections", "No Sections 17 or 18 found."))
 
-    preamble = card.split("## 01", 1)[0]
+    first_section = SECTION_RE.search(card)
+    preamble = card[:first_section.start()] if first_section else card
     metadata_lines = [line for line in preamble.splitlines() if line.lstrip().startswith(">")]
     if len(metadata_lines) >= 7:
         findings.append(
@@ -376,6 +380,7 @@ def parse_args() -> argparse.Namespace:
         choices=LOCATOR_MODES,
         help="Grounding mode declared by the Paper Card.",
     )
+    parser.add_argument("--partial", action="store_true", help="Allow a scoped selection of numbered sections. Source and locator checks still apply.")
     parser.add_argument("--report", type=Path, help="Optional JSON audit report.")
     return parser.parse_args()
 
@@ -399,7 +404,7 @@ def main() -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
 
-    report = audit(card, bundle, args.locator_mode)
+    report = audit(card, bundle, args.locator_mode, partial=args.partial)
     print_report(report)
 
     if args.report:

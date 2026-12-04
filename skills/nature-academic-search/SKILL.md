@@ -15,20 +15,12 @@ This skill is split into two layers:
 - A **static layer** under `static/` that holds versioned, reusable content fragments (the MCP tool inventory and shared modules, and source routing plus operational rules).
 - A **dynamic layer** (this file plus `manifest.yaml`) that detects which workflow the user needs and loads that workflow, reaching for shared modules and scripts only when a step needs them.
 
-Do not try to apply the search logic from memory or from this router. Always load fragments from disk as described below.
+Use the workflow map in [manifest.yaml](manifest.yaml) to reach the requested operation.
+For remote lookups, consult `static/core/tools.md` when selecting a backend and
+`static/core/routing-and-ops.md` for source choice or recovery. Local format conversion
+can use its workflow and bundled converter directly.
 
-## Routing protocol
-
-Follow these five steps every time the skill is invoked.
-
-### 1. Load the manifest and the core layer
-
-Read [manifest.yaml](manifest.yaml). It declares the `workflow` axis, the allowed values, and the file paths each value maps to.
-
-Also read every file listed under `always_load`:
-
-- `static/core/tools.md` — the MCP tool inventory (core search, extended search, PubMed utilities) and the shared-module map.
-- `static/core/routing-and-ops.md` — the T1→T2→T3 source routing quick guide, environment setup, error handling, and limitations.
+## Select the workflow
 
 ### 2. Detect the workflow
 
@@ -102,4 +94,3 @@ The files under `references/` (and `scripts/`) are deep references, not defaults
 - The static layer is versioned and reviewable; the workflow files and shared modules were already factored this way.
 - The dynamic layer keeps each invocation cheap: only the workflow the user needs enters context, instead of all seven plus every module.
 - The router itself is short on purpose. Update fragments and references, not this file, when adding scope.
-- This structure mirrors the other nature-* skills (`nature-writing`, `nature-polishing`, `nature-reader`, `nature-paper2ppt`, `nature-figure`, `nature-academic-search`, `nature-response`, `nature-data`).

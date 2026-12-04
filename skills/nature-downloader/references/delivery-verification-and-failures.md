@@ -101,12 +101,8 @@ For project work, keep a folder like:
 
 If direct publisher navigation triggers ScienceDirect "Are you a robot?", Cloudflare, CAPTCHA, or another bot challenge:
 
-- First, attempt automatic verification via `scripts/lib/anti-bot.mjs`.
-- If auto-verification succeeds, continue the download normally.
-- If auto-verification fails, record `verification_auto_failed` or `sciencedirect_robot_check`.
-- Ask the user to solve it in Chrome.
-- Then continue once from the same now-open page.
-- If the same challenge immediately reappears, mark `do_not_auto_retry` and move on.
+- Report the page URL and the observed verification status. Pause this item for the user to complete verification in their browser.
+- Retry after the user confirms completion. If the same challenge returns, record it and continue with independent items.
 
 If shell `Invoke-WebRequest` or `curl` returns 403 but the PDF opens in Chrome:
 

@@ -1,6 +1,6 @@
 # Source: selectable-text PDF
 
-The PDF has an extractable text layer. Load the `pdf` skill first for extraction guidance.
+The PDF has an extractable text layer. Use native PDF reading or PyMuPDF (`fitz`) / `pdfplumber` for extraction.
 
 - Extract the text layer directly; do not OCR text that is already selectable.
 - Process the whole document, not just the first pages. Build the source map (step 2) across every page.

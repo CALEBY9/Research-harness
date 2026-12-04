@@ -218,6 +218,6 @@ Specific claims and facts from the source articles **must not be carried into th
 
 ### After Drafting
 
-Clean AI writing tells from the finished draft using the rules in `skills/lieflat-less-ai-tone/`. It rewrites against an explicit whitelist, leaves unmatched text untouched, and does not restructure the piece.
+Optionally run a light pass to remove obvious boilerplate/AI tells without altering structure or author voice (for Chinese prose, you may consult `humanizer-zh` or `nature-polishing/references/zh-ai-tone-myths.md` to avoid over-editing formal phrasing; no archived external whitelist skill is required).
 
-**When the distilled artifacts conflict with the AI-tell rules, the artifacts win** — that is how the target author actually writes, not an AI tell.
+**When the distilled artifacts conflict with any generic AI-tell rule, the distilled DNA artifacts win** — that is how the target author actually writes, not an AI tell.

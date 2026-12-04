@@ -94,3 +94,4 @@ A formula-bearing manuscript may proceed only when:
 - the ledger hashes match the current frozen artifacts;
 - all `MANUAL_REQUIRED` rows have an author-side inspection record;
 - proof corrections are classified, and no scientific-decision/model-results item is silently marked `APPLY`.
+

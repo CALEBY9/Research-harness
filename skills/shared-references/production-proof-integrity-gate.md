@@ -169,6 +169,7 @@ For a substantial proof audit, produce or maintain the equivalent of:
 PROOF_VERSION_MANIFEST
 PROOF_DELTA_LEDGER
 PROOF_CORRECTION_LIST
+AUTHOR_QUERY_LEDGER when applicable
 EQUATION_LEDGER and equation-gate report when applicable
 TABLE_METRIC_LEDGER
 CITATION_REFERENCE_CLOSURE
@@ -218,15 +219,11 @@ REPROOF_NOT_VERIFIED
 
 ## Handoff
 
-The default proof route is:
-
-```text
-paper_revision (scope, correction classification, ledgers)
--> paper_review (scientific and reader-risk verification)
--> nature-evidence-audit (numbers, constructs, implementation, provenance)
--> nature-paper-format (rendered production and typography QA)
--> editor/publisher re-proof
--> final read-only verification
-```
-
-Only insert `paper_polish` for narrowly authorized wording corrections after scientific meaning and notation are frozen. A substantive model, analysis, or figure change returns to the owning analysis/figure workflow and cannot be closed inside proof mode.
+`research-agent` routes publisher proofs and Author Queries to
+[`nature-evidence-audit` production proof mode](../nature-evidence-audit/references/production-proof.md).
+The mode handles scope, source comparison, query drafts, evidence and correction
+classification. `nature-paper-format` covers rendered production and typography
+QA. Use `nature-polishing` for narrowly authorized wording corrections after
+scientific meaning and notation are frozen. A substantive model, analysis or
+figure change returns to the corresponding owner and cannot be closed inside
+proof mode. Verify any returned proof before marking it ready for approval.

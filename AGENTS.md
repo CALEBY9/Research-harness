@@ -1,13 +1,19 @@
 # Research Harness maintenance
 
 This repository owns the versioned Research Agent source. `skills/` contains
-the imported, locally enhanced installation; it is not the live skill directory.
+the distributable skills. The local Codex profile can have archived owners,
+local-only routing, and different provider bindings. Before deploying, compare
+against enabled installed skills and preserve deliberate local differences.
 Read `docs/architecture.md` and `.agent/NEXT.md` when resuming maintenance.
 
 - Edit the smallest owner of an observed failure. Keep `research-agent` a router.
-- On 2026-10-23 the author approved further consolidation: method proposals and
-  experiment plans use nature-method-design modes; academic humanization uses
-  nature-polishing mode. Do not restore the retired standalone entries. Ordinary
+- On 2026-12-04 the author separated standalone de-AI-fication from language
+  polishing and restored independent method design/drafting owners: method proposals
+  and experiment/validation plans use `nature-method-design`, formal Methods
+  prose uses `nature-methods`, language polishing uses `nature-polishing`,
+  English/bilingual academic de-AI-fication uses standalone `academic-humanizer`,
+  and strict Chinese whitelist de-AI cleanup uses `lieflat-less-ai-tone`. Do not
+  merge polishing with de-AI-fication or restore retired alias wrappers. Ordinary
   manuscript review produces one report; isolated multi-review requires a request.
 - On 2026-10-13 the author selected `nature-scientific-insight` as the core scientific
   decision skill. It owns evidence-grounded recommendations; discovery, design,
@@ -17,11 +23,12 @@ Read `docs/architecture.md` and `.agent/NEXT.md` when resuming maintenance.
   bilingual prose requirements, source authority and clean-final delivery.
 - Research workflow skills use `nature-<capability>` with lowercase hyphenated names.
   Keep `research-agent` as the public entry and preserve upstream identifiers for
-  independent general-purpose tools such as Humanizer and EditaPlot. The author's
-  2026-10-25 selective ARS request also preserves `academic-research-suite` as its
-  single upstream-named entry: topic scoping, literature surveys and initial
-  research/paper frameworks use ARS; reading, prose, figures, polishing and
-  submission use Nature. See `docs/ars_nature_workflow.md`.
+  independent general-purpose tools such as Humanizer and EditaPlot. On 2026-12-04
+  the author permanently retired `academic-research-suite` (ARS) along with
+  `nature-literature-pipeline`, `nature-paper2ppt`, and `nature-proposal-writer`:
+  broad topic scoping and literature lookups now run directly through the active
+  host with `nature-literature-kb`, `nature-academic-search`, and
+  `nature-scientific-insight`.
   Directory, frontmatter, invocation metadata and current owner references agree;
   see `docs/skill_naming.md`. Do not install duplicate legacy-name aliases.
 - On 2026-10-13 the author requested a full functional cleanup. Eight overlapping
@@ -49,9 +56,10 @@ Read `docs/architecture.md` and `.agent/NEXT.md` when resuming maintenance.
   versioned reference outside live discovery. On 2026-11-13 the author approved
   removing redundant ARS source only; that old writing directory is now removed,
   with provenance retained in Git history. Nature capabilities are retained.
-  On 2026-10-25 the author
-  authorized the separate selective ARS planning entry; do not restore the full
-  suite or its writing/review/runtime chain. Keep skill_evolve_workflow retired. Verify affected
+  On 2026-12-04 the retired `academic-research-suite` planning entry and legacy
+  CPA/HTTP `model_bridge.py` were removed from the source tree; cross-agent
+  coordination uses native Orca orchestration per `skills/nature-shared/core/model-collaboration.md`.
+  Keep `skill_evolve_workflow` retired. Verify affected
   behavior from actual tasks; structural checks do not certify writing quality. Do not enable
   automatic self-editing, paid evaluations, schedules or subagents without explicit
   authorization. On 2026-10-12 the author authorized Nature upstream monitoring:

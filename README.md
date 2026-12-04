@@ -6,15 +6,14 @@
 
 研究者决定科学方向和核心主张。Agent 在授权范围内完成检索、实现、验证与交付，保留原文定位、数据依据、不确定性和反证。
 
-日常只需调用 Research Agent 并提出科研任务。ARS、写作、润色等是内部能力模块，
-由它按需选择，用户无需分别操作。当前优先尝试“阅读感悟 → 广搜与候选展开 →
-深搜筛选 → 预实验与计划修订 → 正式实验 → 写作与出图”，允许按已有进展接续。
-阶段模型分工、CPA 等连接条件与验证范围见[统一协作说明](docs/architecture.md)。
+日常只需调用 Research Agent 并提出科研任务。设计、写作、润色、去 AI 痕迹等是内部或独立能力模块，
+由它按需协调，用户无需记忆大量模块名。当前优先尝试“阅读感悟 → 广搜与候选展开 →
+深搜筛选 → 研究设计与预实验 → 正式实验 → 写作、出图与独立去 AI 痕迹”，允许按已有进展接续。
+阶段模型分工与验证边界见[统一协作说明](docs/architecture.md)。
 
-新安装默认可用当前宿主；作者的多模型分工需明确选用，不要求三家订阅或 CPA。
-仓库提供可选的[模型调用桥接](skills/research-agent/references/model-bridge.md)：
-发送实际材料、保存返回稿，再由 Research Agent 接续核对和文件交付。
-连接与模型须由使用者配置；安装本身不会取得账户或额度。
+新安装默认由当前宿主直接完成已授权任务；需要跨模型协作时，本仓库通过本地
+Orca 桌面端原生编排（`codex` / `antigravity` / `zcode`）协同，已停用历史 CPA
+反代与 `model_bridge.py`。连接与运行环境须由使用者自行配置；安装本身不会取得账户或额度。
 
 ## 快速开始
 
@@ -41,19 +40,19 @@ python -X utf8 -B scripts/harness.py check --target ~/.agents/skills
 
 | 任务与交付物 | 内部能力模块（按需选用） |
 |---|---|
-| 找方向、选题收敛、文献调研、初始研究或论文框架 | academic-research-suite（ARS 精选入口） |
-| 研究价值、创新性、核心主张与研究去留判断 | nature-scientific-insight |
-| 从已有环境观测发展过程假设与区分性验证 | nature-research-discovery |
-| 研究设计、方法方案与完整实验计划 | nature-method-design |
-| 文献检索、引文核验、全文获取与单篇精读 | nature-academic-search、nature-downloader、nature-reader |
-| 数据分析、统计报告、证据审计与数据可用性 | nature-data-analysis、nature-statistics、nature-evidence-audit、nature-data |
-| 科研图件、论文汇报、图片恢复为可编辑 PPT | nature-figure、nature-paper2ppt、nature-image2ppt |
-| 论文正文与论证重构、润色与学术去 AI 味、格式整理 | nature-writing、nature-polishing、nature-paper-format |
-| 开题与研究计划、模拟审稿、审稿回复 | nature-proposal-writer、nature-reviewer、nature-response |
-| 本地文献库接入与周期文献追踪 | nature-literature-kb、nature-literature-pipeline（需配置相应服务） |
-| 请求的怀疑性批评、跨领域决策、写作风格 DNA 蒸馏 | ai-skeptic、nature-decision、writing-dna-skill |
+| 找方向、选题收敛、文献调研与研究洞察 | `nature-literature-kb`、`nature-academic-search`、`nature-scientific-insight` |
+| 从已有环境观测发展过程假设与区分性验证 | `nature-research-discovery` |
+| 研究设计、方法方案、实验计划与完整 Methods 正文 | `nature-method-design`、`nature-methods` |
+| 文献检索、引文核验、全文获取与单篇精读 | `nature-academic-search`、`nature-downloader`、`nature-reader` |
+| 数据分析、统计报告、证据审计与数据可用性 | `nature-data-analysis`、`nature-statistics`、`nature-evidence-audit`、`nature-data` |
+| 科研图件、图片恢复为可编辑 PPT | `nature-figure`、`nature-image2ppt` |
+| 论文正文与论证重构、语言润色、格式整理 | `nature-writing`、`nature-polishing`、`nature-paper-format` |
+| 独立去 AI 痕迹（不与润色合并执行） | `academic-humanizer`（英文/双语学术）、`lieflat-less-ai-tone`（中文严格白名单）、`humanizer-zh`（通用中文） |
+| 模拟审稿、审稿回复与本地文献库接入 | `nature-reviewer`、`nature-response`、`nature-literature-kb` |
+| 已完成任务的证据复核、验收与下一步规划 | [review-next](skills/review-next/SKILL.md)，按请求使用 |
+| 请求的怀疑性批评、跨领域决策、写作风格 DNA 蒸馏 | `ai-skeptic`、`nature-decision`、`writing-dna-skill` |
 
-完整分工见[技能功能说明](docs/skill_function_audit.md)，ARS 与 Nature 的边界见[协作说明](docs/ars_nature_workflow.md)。中文通用编辑由 humanizer-zh 提供；nature-shared 与 shared-references 提供共享资源。
+完整分工与架构说明见[系统边界](docs/architecture.md)；`nature-shared` 与 `shared-references` 提供共享资源（原 `academic-research-suite`、`nature-proposal-writer`、`nature-paper2ppt`、`nature-literature-pipeline` 已从活跃分发中移除）。
 
 其他学科可以复用检索、阅读、写作和审计模块；完整研究设计应结合该学科的对象、方法、代表文献和验证标准。跨学科适用性属于设计范围，不代表已完成各专业的实际效果验证。
 
@@ -68,7 +67,7 @@ python -X utf8 -B scripts/harness.py check --target ~/.agents/skills
 
 ## 安装包含什么
 
-[分发目录清单](skills/catalog.json)明确列出 29 个启用技能，包括内部共享技能 nature-shared。默认还安装 shared-references，以及许可和来源说明。选择单个技能时，同样会带上共享资源。
+[分发目录清单](skills/catalog.json)列出启用技能，包括内部共享技能 nature-shared。默认还安装 shared-references，以及许可和来源说明。选择单个技能时，同样会带上共享资源。
 
 旧 ars-academic-writing 的重复源码已删除，Git 历史保留来源与追溯；停用名称仍用于拒绝安装和检查残留。未确认再分发许可的 figures4papers 参考文件不进入当前分发；本机保留文件不受影响，历史 Git 提交未改写。
 
@@ -103,7 +102,7 @@ validate 检查源码结构、语法、启用清单和已知凭据模式；check
 
 ## 许可与贡献
 
-原创贡献采用 [Apache-2.0](LICENSE)。第三方组件保留原许可：ARS 内容为 CC BY-NC 4.0，Humanizer 相关内容保留 MIT，Nature 组件保留其 Apache-2.0 及子组件声明。整包不能视为无条件的 Apache-2.0 授权；复用前阅读[第三方说明](THIRD_PARTY_NOTICES.md)。
+原创贡献采用 [Apache-2.0](LICENSE)。第三方组件保留原许可：Humanizer 相关内容保留 MIT，Writing DNA / `lieflat-less-ai-tone` 采用 PolyForm NC，Nature 组件保留其 Apache-2.0 及子组件声明。整包不能视为无条件的 Apache-2.0 授权；复用前阅读[第三方说明](THIRD_PARTY_NOTICES.md)。
 
 欢迎提交可复核的问题、文档修正和聚焦的改进。提供最小脱敏输入、实际命令与错误，避免上传私有论文、账户或完整研究数据。参见[贡献指南](CONTRIBUTING.md)和[安全报告](SECURITY.md)。
 

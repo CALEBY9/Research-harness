@@ -7,40 +7,28 @@
 预实验或正式实验若改变关键判断，回到候选或计划；已有成果可从任意位置接续。
 这不是四个公开入口，也不是每次任务必须跑完的阶段链。
 
-| 阶段 | 内部承接 | 当前作者的模型偏好与产物 |
+| 阶段 | 内部承接 | 当前协作用途与产物 |
 |---|---|---|
-| Idea discovery | academic-research-suite；已有环境观测驱动的假设用 nature-research-discovery | 6 Astra 与 Gemini 讨论，先广后深，形成有科学动机和最小检验的候选 |
-| Plan refiner | nature-method-design | 6 Astra 主导，按价值与额度邀请作者指定的 op 4.6；产出关键比较、预实验与继续/修订条件 |
-| Experiment bridge | nature-data-analysis，按需证据审计 | 6.1 sol、grok 4.7 等经济可靠的执行候选；实际代码、结果和失败回流到计划 |
-| Paper writing | nature-writing / nature-polishing | 拟投稿稿件 Gemini 直接主笔，Codex 核对科学含义；Claude 按需处理关键叙事 |
-| Figure production | nature-figure | 数据图使用真实数据；概念图可选作者提出的 GPT Image 2.5，核实实际工具后使用 |
+| Idea discovery | 当前宿主结合 `nature-literature-kb` / `nature-academic-search` / `nature-scientific-insight`；已有环境观测驱动的假设用 `nature-research-discovery` | 展开不同视角与竞争解释，聚类去重形成可检验候选 |
+| Method & Plan design | `nature-method-design` 与 `nature-methods` | 明确研究设计、基线对照、验证路线及分析前完整 Methods 方案 |
+| Experiment bridge | `nature-data-analysis`，按需证据审计 | 优先 `codex` 主导代码与关键复算（规则清晰的批量清洗可交 `zcode`）；实际输出回流到计划 |
+| Paper writing & de-AI | `nature-writing` / `nature-polishing`；独立去 AI 痕迹使用 `academic-humanizer` / `lieflat-less-ai-tone` / `humanizer-zh` | 拟投稿核心正文优先 `antigravity` 主笔，`codex` 核验事实与引文；润色与去 AI 痕迹分步独立执行 |
+| Figure production | `nature-figure` | 定量数据图由真实数据与脚本生成；概念图按需使用宿主原生生图能力 |
 
-模型名称是用户偏好标签；提供方映射、可用性与额度须在执行时核实，尚未建立
-所有偏好型号的可用连接或测得质量收益。可选
-[调用桥接](../skills/research-agent/references/model-bridge.md)使用已配置的
-OpenAI-compatible 服务，外部结果返回当前 Research Agent 后继续核对与交付。
-不另建三模型逐段投票或自动争论循环。HERO 已确认为
-[HERO-Anti-OverDefense](https://github.com/wanshuiyin/HERO-Anti-OverDefense)，
-参考其规则，不安装额外计时器或交接技能；ARIS 的 API 调用设计借鉴范围见
-[桥接来源说明](../skills/research-agent/references/model-bridge.md#来源与采用范围)。
-防过度防御采用具体取舍：只增加能回答科学问题或处理已见问题的实验，不用
-全套超参数扫描、消融或审查表填充计划。依据见
-[阶段分工](../skills/nature-shared/core/model-collaboration.md)。
+阶段职责与 Orca 原生跨 Agent 编排边界（含 `codex` / `antigravity` / `zcode`
+真实能力定位、净收益派发门槛及防套娃纪律）见
+[统一协作分工](../skills/nature-shared/core/model-collaboration.md)。历史 CPA
+反代与 `model_bridge.py` 已全面停用归档；HERO 防过度防御原则（仅增加能回答科学
+问题或处理已见问题的实验，避免无收益全套扫描）保留于工作流约束中。
 
-面向作者的统一科研入口是 Research Agent。写作、润色、ARS 与其他技能是
-内部能力模块，按任务调用并复用上下文；模块切换不要求用户重新选择入口。
-它覆盖选题、文献、方法、数据分析、结果解释、图件、写作、投稿和返修，允许
-从任意阶段开始，不默认运行所有阶段。模型分工由
+面向作者的统一科研入口是 Research Agent。写作、方法设计、润色、独立去 AI 痕迹
+与其他技能按交付物由它协调或直接触发；它覆盖选题、文献、方法、数据分析、结果
+解释、图件、写作、投稿和返修，允许从任意阶段开始，不默认运行所有阶段。模型分工由
 [统一协作规则](../skills/nature-shared/core/model-collaboration.md)约束。
 
-Research Agent 持续负责请求的最终成果。Codex 可执行科研推理与技术工作；
-普通写作与非拟投稿手稿可由 Codex 完成；拟投稿手稿默认由 Gemini 主笔，
-Claude 的稀缺额度用于关键故事和大纲。按实际用途分工，不按技能名强制模型。
-外部模型协作依赖实际可用且获授权的连接；仅保存指令不代表已实现自动调用。
-当前作者说明通过 CPA 反代使用 Gemini 网页额度；优先复用其已配置且获授权的
-连接。仅在连接不可用时准备人工交接材料，普通写作不受外部连接阻塞。
-其他使用者优先使用自己的分工；安装本身不选中作者预设，未配置多模型时由当前
-宿主完成任务。作者本机已明确选中该预设，无需采用者重复确认。
+Research Agent 持续负责请求的最终成果。单步或轻量任务由当前宿主直办；需要跨
+Agent 视角碰撞或并行分工时，通过本地 Orca 桌面端原生编排协同。未配置多模型或
+脱离 Orca 托管会话时，直接由当前宿主完成任务。
 
 你提出当前任务、指定材料和约束。Research Agent 选择一个主要 owner，按需使用
 检索、下载、证据审计、格式化等支持能力，在已授权范围内完成工作。
@@ -53,12 +41,12 @@ Claude 的稀缺额度用于关键故事和大纲。按实际用途分工，不�
 使用对应技能，核心判断不形成自动阶段链。
 
 它交付研究价值、贡献、解释可信度与下一步科学取舍建议。2026-10-25 按作者要求，
-领域图谱、候选选题、文献调研与初始框架默认由 ARS 精选入口
-`academic-research-suite` 负责；从已有环境观测、数据条件或先行研究发展过程
+领域图谱、宽泛选题与初步文献梳理可由当前宿主结合 `nature-literature-kb` 与
+`nature-academic-search` 完成；从已有环境观测、数据条件或先行研究发展过程
 假设及区分性验证时，自动使用 `nature-research-discovery`。路由从任务和材料
-推断，无需作者确认学科或技能，同一任务不重复发现。可实施方法及完整实验计划由 `nature-method-design`
-的相应模式负责，论文生产继续使用 Nature。完整边界见
-[ARS 与 Nature 协作](ars_nature_workflow.md)。
+推断，无需作者确认学科或技能，同一任务不重复发现。研究方法设计与完整实验计划由
+`nature-method-design` 负责，分析前及论文 Methods 正文撰写由 `nature-methods` 负责。
+（注：原 `academic-research-suite` 已于 2026-12-04 从活跃分发中移除。）
 可以在选题、设计或结果阶段调用，不固定在“读完文献”之后，也不新增平行入口。
 
 ```mermaid
@@ -116,17 +104,18 @@ flowchart TB
 | 对 idea、手稿或交付作品提出最强有据反对意见 | `ai-skeptic`（AI怀疑者） | 按需提供质疑、影响和解除条件；不自动增加评审轮次，科学取舍与正式审稿保留原分工 |
 | 对生活、学习、投资、职业和跨领域资源选择提供决策建议 | `nature-decision` | 直接应用内置的公开资料蒸馏卡，比较选项、风险与反转条件；保留个人隐私和用户决定权，纯科研判断默认仍由 `nature-scientific-insight` 负责，明确要求名家视角时使用本技能 |
 | 从公开语料蒸馏作者或账号的可复用写作 DNA（≥20 篇完整文章） | `writing-dna-skill` | 六层产物（语言/结构/选题/素材/认知/视觉）+ 中英模板；写作前必读全部分层产物和 5 篇相关原文，收尾用 `lieflat-less-ai-tone` 清理 AI 痕迹；PolyForm NC 非商业许可 |
-| 论文、学位论文章节与论证重构 | `nature-writing` | `nature-proposal-writer` 只负责 proposal、开题与研究计划 |
-| 已有文本的润色、翻译与同论证压缩 | `nature-polishing` | 不另选科学主线或改变证据使用；纯排版由 `nature-paper-format` 负责 |
+| 论文、学位论文章节与论证重构 | `nature-writing`（Methods 章节与分析前方法正文由 `nature-methods` 承接） | 开题与研究计划由当前宿主沿用作者模板完成（原 `nature-proposal-writer` 已退役） |
+| 已有文本的润色、翻译与同论证压缩 | `nature-polishing` | 仅做语言润色与去防御啰嗦，**不与去 AI 痕迹合并**；纯排版由 `nature-paper-format` 负责 |
+| 独立去 AI 痕迹（后置工序） | `academic-humanizer` / `lieflat-less-ai-tone` / `humanizer-zh` | 英文/双语学术走 `academic-humanizer`，中文严格白名单走 `lieflat-less-ai-tone`，通用中文走 `humanizer-zh` |
 | 投稿图件设计、渲染与审查 | `nature-figure` | 核验数据直接绘制；新计算由 `nature-data-analysis` 完成，同一图只使用一个渲染流程 |
 | 系统综述方法与跨论文综合资产 | `nature-literature-synthesis` | 数值执行交给 `nature-data-analysis`，论文正文交给 `nature-writing` |
 | 数据执行与已完成结果解释 | `nature-data-analysis` 的计算或结果解释模式 | 只需解释时复用已完成计算 |
 | 溯源审计与模拟审稿 | `nature-evidence-audit` 或 `nature-reviewer` | 按所需审查产物选择，不自动串联 |
+| 已完成任务的验收与下一步规划 | `review-next` | 按请求核查实际成果并给出验收结论、唯一推荐和可复制指令，等待授权后推进 |
 
 OpenSpec 是已有工作包的记录工具，不是所有任务的入口。科学定义保留在其权威文档，
 工作包链接要求与验收，`.agent/` 保存恢复指针。owner 模板只补缺失字段，
-不生成第二份任务状态。旧 ARS 写作适配保留为停用参考，新的精选 ARS 只负责
-前期规划；项目内 vNext 只供明确选择的候选任务。默认入口按交付物分工，
+不生成第二份任务状态。历史 ARS 与 `model_bridge` 适配已从活跃树退役；默认入口按交付物分工，
 不启用完整 ARS 写作流水线，也不新增统一验证 Agent。
 
 2026-10-12 的逐项诊断、完整技能处置清单和修改边界见

@@ -1,65 +1,38 @@
 ---
 name: nature-writing
-description: Draft or substantively reconstruct Chinese or English manuscripts, thesis chapters and first-submission materials from author evidence. Use for 论文正文、毕业论文、摘要、引言、方法、Results、讨论 and submission; initial research frameworks or outline-only planning use academic-research-suite, language edits use nature-polishing, and formatting uses nature-paper-format.
+description: Draft or substantively reconstruct Chinese or English manuscripts, thesis chapters and first-submission materials from author evidence. Use for 论文正文、毕业论文、摘要、引言、Results、讨论 and submission. Substantive Methods drafting uses nature-methods. Language edits use nature-polishing, standalone de-AI uses academic-humanizer/lieflat-less-ai-tone, and formatting uses nature-paper-format.
 ---
 
 # Nature-Style Scientific Writing — Router
 
 ## Internal Research Agent capability
 
-Within Research Agent, this skill is an internal task module, not another
-user-facing starting point. Reuse the task, evidence and model allocation
-already selected by Research Agent; return the result or a concrete blocking
-dependency to that coordinator without asking the user to select another skill.
-When invoked directly, apply [the same collaboration policy](../nature-shared/core/model-collaboration.md).
-Resolve the user's selected allocation in that policy; installing this skill does
-not require external models. Without a chosen multi-model allocation, the current
-host completes the requested work. Under the author's selected preset, Gemini writes
-submission-intended prose, Codex can write ordinary/non-submission text, and Claude
-is optional high-value story support. Preserve that preset when a connection is
-unavailable: prepare the affected handoff without claiming an external call.
-
-For external drafting, load the selected guidance below and include its relevant
-writing decisions in the actual handoff, following the shared collaboration
-policy. The external writer cannot see skills loaded by the host. Carry forward
-the accepted argument, section role, source-linked results and author voice.
+Within Research Agent, this skill is an internal drafting module; reuse the task, evidence, and allocation already selected by Research Agent.
+When invoked directly, follow [the collaboration policy](../nature-shared/core/model-collaboration.md): by default the active authorized host drafts, revises, and fact-checks manuscript prose directly without blocking on another agent. Only dispatch to another agent (e.g., `antigravity` for submission-grade drafting/polishing, or `codex` for independent fact/evidence verification; do not dispatch core manuscript prose or substantive scientific review to `zcode`/GLM) via Orca (`orchestration` / `orca-cli`) when the user explicitly requests cross-agent drafting or review in an Orca-managed session and the task exceeds the net-gain threshold in the collaboration policy—keep localized edits in the active host, and pass only compact pointers (accepted argument, section role, and authoritative evidence file paths).
 
 
-Initial research frameworks, outline-only requests and pre-drafting argument
-blueprints use `academic-research-suite` (ARS). Reuse an accepted ARS framework
-and its evidence locators when drafting; do not restart topic selection or
-literature investigation. Necessary planning inside an authorized prose task,
-thesis drafting and substantive restructuring of an existing manuscript remain
-here. Do not route a request for manuscript prose back into a planning-only task.
+Use [`nature-methods`](../nature-methods/SKILL.md) for substantive Methods logic, drafting or reconstruction, including thesis chapters. For a whole manuscript, integrate the Methods produced under that skill with the Results, terminology and journal structure. Reuse the author's outline and authoritative evidence for the other sections.
 
 This skill is split into two layers:
 
 - A **static layer** under `static/` that holds versioned, reusable content fragments (core stance + workflow, paper-type playbooks, per-section drafting guidance, initial-submission guidance, language-specific rules, per-journal style).
 - A **dynamic layer** (this file plus `manifest.yaml`) that detects the request's axes and loads only the fragments needed for the current job.
 
-Do not try to apply the drafting logic from memory or from this router. Always load fragments from disk as described below.
+Load only the fragments and references relevant to the current section/deliverable on demand (for example `references/environmental-paper-cards.md`, `references/environmental-manuscript-patterns.md`, or `templates/submission/*.tex`); do not force sequential loading of all 15–20 static/core files before drafting a single passage.
 
 ## Routing protocol
 
 For a new task, resolve the relevant routes below. For follow-up edits, reuse established choices and loaded guidance; read additional fragments when the task changes.
 
-### 1. Load the manifest and the core layer
+### 1. Load only what this drafting task needs
 
-Read [manifest.yaml](manifest.yaml). It declares the axes (`task`, `paper_type`, `section`, `language`, `journal`), the allowed values, and the file paths each value maps to.
-
-Also read every file listed under `always_load`. These hold the default stance, writing workflow, and output format that apply to every drafting job.
-
-Read each required instruction file completely, including conditionally selected
-fragments and shared guidance. Use bounded chunks when needed; a head-only read
-or truncated tool result does not complete loading. Read the missing ranges
-before drafting. This does not require loading unselected fragments or whole
-source documents when the task needs only a specific passage.
+Consult [manifest.yaml](manifest.yaml) to locate the fragments matching this request (`task`, `paper_type`, `section`, `language`, `journal`). Read `static/core/stance.md` and `static/core/workflow.md` for full-manuscript or multi-section drafting; for a focused single-section or paragraph draft, load only the matching section, journal, and language fragments plus `../nature-shared/core/evidence-authority.md` when claims/versions are at issue instead of preloading every `always_load` and shared doc. Use bounded reads where needed.
 
 ### 2. Detect the axis values for this request
 
 For each axis in the manifest, decide the value using the manifest's `detect:` hint and the user's input:
 
-- `task` — manuscript / thesis / submission-package. Use `thesis` for graduation-thesis or dissertation content and chapter architecture; proposals/opening reports belong to `nature-proposal-writer`. Use `submission-package` for first-submission materials, never for revision correspondence.
+- `task` — manuscript / thesis / submission-package. Use `thesis` for graduation-thesis or dissertation content and chapter architecture. Use `submission-package` for first-submission materials, never for revision correspondence.
 - `paper_type` — research / methods / hypothesis / algorithmic / review. Default: research.
 - `section` — abstract / intro / related-work / method / experiments / discussion / conclusion / title. May be multiple. Ask the user if it is ambiguous and matters for the draft.
 - `language` — zh / en / zh-to-en. Follow the requested output language; use `zh` for Chinese drafting and `zh-to-en` only when English output is requested from Chinese notes. Chinese input alone is not a translation request.
@@ -79,17 +52,16 @@ If the user supplies an existing abstract, introduction, or other passage and
 asks only for language polishing, translation, concision, or a same-argument
 wording rewrite, route to `nature-polishing`. Do not run this skill's full
 planning, confirmation, or claim-evidence workflow for that request.
-`nature-writing` owns new drafting and changes to section architecture,
-argument, evidence use, claim strength, or submission materials.
+Apply the relevant section owner when drafting or changing its architecture,
+argument, evidence use or claim strength. This skill owns initial submission materials.
 
 ### 3. Load the matching fragments
 
 For each axis value, Read the file mapped in the manifest. Skip the `section` axis when the task is `submission-package` or when the user explicitly asks for a free-floating argument paragraph with no section context.
 
 For `task=thesis`, load the thesis task and matching language fragments. Use the
-author's chapter plan instead of loading journal, paper-type, or section
-templates automatically. Load an article section fragment only for a requested
-article-format component; the thesis fragment owns chapter-level adaptations.
+author's chapter plan. The thesis fragment owns chapter-level adaptations.
+Load article-specific templates only for a requested article-format component.
 
 Do **not** read every fragment in `static/`. Load only what step 2 selected.
 
@@ -104,8 +76,7 @@ Apply the loaded fragments in this priority order:
 5. Journal-specific framing and constraints.
 6. Language-specific sentence and paragraph rules (apply last).
 
-For `task=manuscript` or `task=thesis`, run the workflow in `static/core/workflow.md` after
-the polishing-boundary check. Reuse an already settled argument, outline, and
+For multi-section drafting, use `static/core/workflow.md` after the polishing-boundary check. For a focused passage, consult the relevant part only when the argument or supporting evidence needs it. Reuse an already settled argument, outline, and
 terminology rather than reconfirming them; apply the thesis fragment's
 adaptations for chapter work.
 
@@ -114,11 +85,9 @@ genuinely unsettled, read `references/scientific-positioning.md`. Use it to
 compare added knowledge and discriminating observations, not to reopen a
 confirmed question for every Introduction or language edit.
 
-For literature-dependent drafting or substantive reconstruction, use a configured
-local corpus through `nature-literature-kb` first and reuse verified sources.
-Without a bound backend, use supplied originals or accessible public sources;
-do not require the author's private corpus to draft. For local sources needing
-further reading, automatically execute its context-reading route and follow needed
+For literature-dependent drafting or substantive reconstruction, consult
+`nature-literature-kb` first and reuse already verified local sources. Before
+drafting, automatically execute its context-reading route and follow needed
 continuations; recovering the source context is part of writing, not a command
 for the author to run. Apply the reading choices in `static/core/workflow.md`.
 Use the adapter's unified `research_papers` route with useful English query

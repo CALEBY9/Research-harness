@@ -1,125 +1,14 @@
 name: nature-polishing
-version: 6.5.1
-description: >
-  Declarative manifest for the static/dynamic split. SKILL.md uses this to
-  decide which fragments to load for a given polishing request. The
-  language_only fast path returns after its own load list; always_load and
-  the normal axes apply only when that fast path does not match.
-
+version: 6.5.2
+description: Resources for the editing modes described in SKILL.md.
+always_load: []
 fast_paths:
-  academic_humanization:
-    detect: Requested academic humanization / 去AI味 / AI降重, including combined polishing.
-    load:
-      - references/academic-humanization/guide.md
-    return_after_mode: true
   language_only:
-    detect: |
-      The user supplied the passage and requests wording-level clarity,
-      concision, fluency, proofreading, or same-argument language polishing.
-      Argument, evidence, claim strength, and paragraph order remain fixed.
-      This includes a word limit or same-argument compression of a supplied
-      passage when those constraints can be preserved; verify the length.
-    load:
-      - static/core/stance.md
-      - static/core/output-format.md
-    language_values:
-      en:             static/fragments/language/en.md
-      zh:             static/fragments/language/zh.md
-      zh-to-en:       static/fragments/language/zh-to-en.md
-
-always_load:
-  # Shared layer — common to nature-polishing and nature-writing
-  - ../nature-shared/core/reader-workflow.md
-  - ../nature-shared/core/paper-type-taxonomy.md
-  - ../nature-shared/core/ethics.md
-  # Skill-local core
-  - static/core/stance.md
-  - static/core/failure-modes.md
-  - static/core/output-format.md
-
-axes:
-  paper_type:
-    detect: |
-      Decide what kind of paper or section is being polished. Default to research.
-      Use the user's stated framing first; fall back to inference from the text.
-    values:
-      research:       static/fragments/paper_type/research.md
-      methods:        static/fragments/paper_type/methods.md
-      hypothesis:     static/fragments/paper_type/hypothesis.md
-      algorithmic:    static/fragments/paper_type/algorithmic.md
-      review:         static/fragments/paper_type/review.md
-    default: research
-    multi: false
-
-  section:
-    detect: |
-      Infer the section(s) from the request and supplied text. For standalone
-      prose without a needed section context, skip this axis. Ask only when
-      unresolved section identity would materially change the requested edit.
-    values:
-      abstract:       static/fragments/section/abstract.md
-      intro:          static/fragments/section/intro.md
-      results:        static/fragments/section/results.md
-      discussion:     static/fragments/section/discussion.md
-      conclusion:     static/fragments/section/conclusion.md
-      title:          static/fragments/section/title.md
-      methods:        static/fragments/section/methods.md
-    multi: true
-
-  language:
-    detect: |
-      Detect both the source and requested output language. Use zh when a
-      Chinese draft should remain Chinese, zh-to-en only when the user asks
-      for English output from Chinese, and en for English-to-English editing.
-      Treat Chinese-influenced English as en, not as translation.
-    values:
-      en:             static/fragments/language/en.md
-      zh:             static/fragments/language/zh.md
-      zh-to-en:       static/fragments/language/zh-to-en.md
-    default: en
-    multi: false
-
-  journal:
-    detect: |
-      Use nature only for the flagship journal Nature. Use nat-comms for Nature
-      Communications and nat-mach-intell for Nature Machine Intelligence or
-      NMI. If the user says "Nature-family" generically or names another Nature
-      Portfolio subjournal, use generic and check that title's current guide.
-    values:
-      nature:         static/fragments/journal/nature.md
-      nat-comms:      static/fragments/journal/nat-comms.md
-      nat-mach-intell: static/fragments/journal/nat-mach-intell.md
-      generic:        static/fragments/journal/generic.md
-    default: generic
-    multi: false
-
+    load: []
+    return_after_mode: true
 references:
-  on_demand:
-    - condition: requested or observed rhetorical defect in supplied prose; apply once within the selected edit boundary, preserving locked modality and paragraph roles in LANGUAGE_ONLY
-      path: references/anti-defensive-writing/guide.md
-    - condition: polishing a whole manuscript or multiple sections; repeated terminology, abbreviation, unit, or notation drift is visible; a material term collision could change meaning; or the user asks for a terminology audit
-      path: ../nature-shared/core/terminology-ledger.md
-    - condition: same-argument shortening of Results or full main text; preserving the existing main-text versus captions or SI allocation; preventing revision accretion or reducing repetition without changing paragraph roles
-      path: ../nature-shared/core/main-text-discipline.md
-    - condition: target is a Nature Portfolio title and the user is polishing existing Results or Discussion wording while preserving the established claim progression and evidence boundary
-      path: ../nature-shared/core/nature-results-discussion.md
-    - condition: target is a Nature Portfolio title and the user is polishing the wording of an established Introduction or narrative, preserving its question, gap and Introduction-Results alignment
-      path: ../nature-shared/core/nature-introduction.md
-    - condition: target is a Nature Portfolio title and the user is shortening or polishing an existing abstract without selecting a new main claim or changing its evidence chain
-      path: ../nature-shared/core/nature-abstract.md
-    - condition: needs Nature/Nature Communications article-level patterns for abstracts, intros, Results openings, Discussion, conclusions, titles
-      path: references/published-article-patterns.md
-    - condition: empirical 2025 Nat Commun diction calibration — connector frequencies, the significantly red line, hedge/booster/tense word choices
-      path: references/nat-comms-2025-diction.md
-    - condition: needs section-specific move orders or phrase patterns
-      path: references/section-moves.md
-    - condition: needs hedging, transition, evidence, limitation, future-work phrases
-      path: references/phrasebank-playbook.md
-    - condition: needs academic style, register, article use, or mechanics checks
-      path: references/style-guardrails.md
-    - condition: polishing or proofreading a full manuscript rather than a passage, or the text has been through more than one round of editing — sweep for accumulated terminology/unit/number drift, headline counts that do not reconcile, claims contradicted by the paper's own tables, tense parallelism, and prose that restates displays
-      path: ../nature-shared/core/consistency-sweep.md
-    - condition: needs deeper writing-strategy principles
-      path: references/writing-strategy.md
-    - condition: target is Nature Machine Intelligence and exact content-type, word/display, data/code, initial-submission, or production requirements affect the polish
-      path: ../nature-shared/journal-formats/nature-machine-intelligence.md
+  anti_defensive: references/anti-defensive-writing/guide.md
+  chinese_editing: references/zh-ai-tone-myths.md
+  latex_layout: references/latex-layout.md
+  results_compression: ../nature-shared/core/main-text-discipline.md
+  manuscript_consistency: ../nature-shared/core/consistency-sweep.md

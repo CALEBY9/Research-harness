@@ -1,13 +1,9 @@
 # nature-data-analysis: result-interpretation mode
 
 Use this mode only for its requested deliverable. Its owning skill is `nature-data-analysis`.
-Resolve mode-local manifest, scripts, static fragments and references from
-`MODE_DIR`, the directory containing this guide. Select only the needed
-mode; this resource is not a separate skill or a mandatory next stage.
+Interpret the existing outputs identified in the current request.
 
 Use subagents only when the user explicitly requests delegation; otherwise perform role checks locally.
-
-Analyze research results from: **$ARGUMENTS**
 
 ## Role in the Research Workflow
 
@@ -167,7 +163,7 @@ Use this structure for `ANALYSIS_SUMMARY.md`:
 ## Key Rules
 
 - Do not fabricate results or statistical significance.
-- Preserve data provenance paths and carry forward Claim ID / Evidence ID / Locator from `nature-method-design` (experiment-plan mode) when available.
+- Preserve data provenance paths and carry forward Claim ID / Evidence ID / Locator from the approved study plan when available.
 - Mark weak, ambiguous, or failed results explicitly.
 - Separate observation from interpretation.
 - Do not polish into manuscript prose here; `research-agent` handle paper structure and drafting.

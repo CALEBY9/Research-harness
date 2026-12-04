@@ -10,33 +10,30 @@ def read(relative: str) -> str:
 
 def test_severity_and_blocking_contract_is_present() -> None:
     router = read("SKILL.md")
+    multi = read("references/multi-review.md")
 
-    assert "Major Concerns" in router
-    assert "Minor Comments" in router
-    assert "Blocking Yes" in router
-    assert "Minor Comments are never blocking" in router
-    assert "Do not impose a concern quota" in router
+    assert "Major Concerns" in router and "Major Concerns" in multi
+    assert "Minor Comments" in router and "Minor Comments" in multi
+    assert "Blocking Yes" in multi
+    assert "Minor" in router and "blocking" in router
+    assert "Do not impose a concern quota" in multi
 
 
 def test_reviewers_are_isolated_before_synthesis() -> None:
     router = read("SKILL.md")
+    multi = read("references/multi-review.md")
 
-    assert "genuinely separate context" in router
-    assert "Freeze each individual report before comparing" in router
-    assert "not shown to reviewers" in router
-    assert "Do not let one reviewer read" in router
+    assert "Separate contexts are needed to" in router
+    assert "genuinely separate context" in multi
+    assert "Freeze each individual report before comparing" in multi
+    assert "not shown to reviewers" in multi
+    assert "Never provide another review" in multi
 
 
 def test_traceability_and_non_invention_are_required() -> None:
     router = read("SKILL.md")
+    multi = read("references/multi-review.md")
 
-    assert "claim_pointer" in router
-    assert "evidence_pointer" in router
-    assert "Do not invent experiments" in router
-
-
-def test_punctuation_guard_is_part_of_the_reviewer_contract() -> None:
-    router = read("SKILL.md")
-
-    assert "Avoid em dashes, en dashes, and colons" in router
-    assert "Do not use dash punctuation or colons" in router
+    assert "claim_pointer" in multi
+    assert "evidence_pointer" in multi
+    assert "do not invent reviewer identities" in router

@@ -160,7 +160,7 @@ python <skills-root>\shared-references\scripts\clean_final_scanner.py `
   --out-md <analysis-or-qa-folder>\clean_final_scan_report.md
 ```
 
-The scanner reads `.docx`, `.pptx`, `.xlsx`, `.txt`, `.md`, `.csv`, `.tsv`, `.tex`, `.svg`, `.xml`, `.html`, `.json`, `.yml`, and `.yaml` files with standard-library extractors. `--extra-term-file` accepts one literal project-local term per non-empty line; lines beginning with `#` are comments. Repeat `--extra-term` for ad hoc literal terms. The scanner returns exit code `2` when unresolved high-risk hits are found. Use `--no-fail` only for exploratory triage, not for submission readiness.
+The scanner reads `.docx`, `.pptx`, `.xlsx`, `.txt`, `.md`, `.csv`, `.tsv`, `.tex`, `.svg`, `.xml`, `.html`, `.json`, `.yml`, and `.yaml` files with standard-library extractors. `--extra-term-file` accepts one literal project-local term per non-empty line; lines beginning with `#` are comments. Repeat `--extra-term` for ad hoc literal terms. The scanner records context-dependent word matches as `REVIEW` for an editor to inspect. It returns exit code `2` for blocking findings and `1` for incomplete input coverage. Use `--no-fail` only for exploratory triage, not for submission readiness.
 
 The scanner is a gate, not a substitute for judgment. Each hit still needs a decision:
 

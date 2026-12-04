@@ -5,7 +5,8 @@ description: >
   decide which fragments to load for a drafting, restructuring, or
   initial-submission request.
 
-always_load:
+always_load: []
+full_manuscript_resources:
   # Shared layer — common to nature-polishing and nature-writing
   - ../nature-shared/core/reader-workflow.md
   - ../nature-shared/core/paper-type-taxonomy.md
@@ -25,7 +26,7 @@ axes:
       reviewer suggestions, or a complete submission checklist. Use manuscript
       for journal manuscript sections and argument development. Use thesis for
       graduation theses, dissertations, and their chapter drafting or integration;
-      opening reports and research proposals belong to nature-proposal-writer. Revision correspondence
+      the active host drafts opening reports and proposals from the author's template. Revision correspondence
       after an editor decision belongs to nature-response, not this skill.
     values:
       manuscript:          static/fragments/task/manuscript.md
@@ -37,6 +38,9 @@ axes:
   paper_type:
     detect: |
       Decide what kind of paper or section is being drafted. Default to research.
+      Use methods as a paper type only when a method is the central contribution.
+      Manuscript Methods drafting uses the nature-methods skill. The section=method
+      value forwards to that owner for callers using the writing manifest.
       Use the user's stated framing first; fall back to inference from their
       material. Map writing's older taxonomy (mechanism/method/resource/device/
       model/clinical/materials/computational/interdisciplinary) onto these five.
@@ -124,8 +128,6 @@ references:
       path: references/introduction.md
     - condition: rebuilding related work as topic synthesis
       path: references/related-work.md
-    - condition: writing method sections, pipeline modules, module motivation, technical advantages
-      path: references/method.md
     - condition: planning/writing experiments around baselines, ablations, metrics
       path: references/experiments.md
     - condition: writing a bounded conclusion with contribution, evidence, impact, limitation

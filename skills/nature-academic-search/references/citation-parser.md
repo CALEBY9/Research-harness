@@ -2,16 +2,48 @@
 
 Strategy reference for extracting citations from documents. Used by Workflow 2 (Citation Verification).
 
+## Citation-to-reference correspondence
+
+Record the exact path and hash for a whole-manuscript audit. Inventory visible
+citations from body text, captions, tables and applicable notes before comparing
+them with the bibliography. Use the artifact's visible field results. Keep
+embedded citation-manager metadata as a separate source when resolving a
+discrepancy. For every citation check for one matching entry and for each entry
+check for a citation or a documented reason it is listed. Verify keys with
+suffixes, identical first-author/year combinations and institutional authors in
+context. Record missing entries, mismatched keys, uncited entries and unresolved
+coverage with locators. Use DOI and title to establish identity when a citation
+key changed.
+
+For author–year DOCX with one entry per paragraph, the read-only
+[candidate scanner](../scripts/citation_closure.py) extracts both sets separately:
+
+```text
+python -B scripts/citation_closure.py "final manuscript.docx"
+```
+
+Confirm its bibliography boundaries. Use `--heading` for a different heading or
+`--end-paragraph` for an explicit last paragraph. Locations are 1-based visible
+Word XML paragraphs, including table cells. Review unmatched and ambiguous keys,
+unparsed bibliography paragraphs, uncovered years, and flagged surfaces. Check
+corporate aliases, multi-author collisions and bibliography styles outside the
+script's coverage in the document. The script reads visible main-document text.
+For PDF/HTML proof, numbered references, separate bibliography files or
+unsupported DOCX layouts, extract both sets using the appropriate format and
+inspect unresolved locations. An empty candidate list or a failed extraction
+cannot certify complete correspondence.
+
 ## Extraction by Source Format
 
 ### .docx
 
 **Method:** Use python-docx to iterate paragraphs. For each paragraph, apply regex patterns below in order.
 
-**Preprocessing:**
-- Skip paragraphs inside EndNote field codes: if paragraph text matches `ADDIN EN\.\w+`, skip entire paragraph.
-- Skip Zotero field codes: if paragraph text matches `\{[|]?\|[^}]+\}`, skip.
-- Strip inline Zotero markers: remove `\{citation:\d+\}` spans from text.
+**Preprocessing:** Read displayed field results and surrounding text. When
+extracting DOCX XML, ignore field instructions and tracked deletions while
+preserving the visible citation. Strip inline Zotero markers such as
+`{citation:1}` from identifier searches and flag a placeholder without a
+displayed citation for review.
 
 **Regex patterns** (apply to cleaned text):
 

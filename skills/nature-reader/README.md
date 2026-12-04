@@ -50,5 +50,5 @@ reader 时才使用下列全文路径，两种模式只在同时要求两项交�
 ## 相关技能
 
 - `nature-downloader`：先合法获取 PDF 或 HTML 全文。
-- `nature-paper2ppt`：把阅读材料转成中文汇报 PPT。
+- `ppt-master`：把阅读材料从零整理为可编辑汇报 PPT。
 - `nature-academic-search`：从阅读材料中抽取需要引用支撑的 claim。

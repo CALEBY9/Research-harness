@@ -23,10 +23,8 @@ A strong paper can usually be reduced to:
 `field-scale need -> unresolved bottleneck -> proposed move -> decisive evidence
 -> broader implication -> boundary`
 
-Use this chain when it fits the study's contribution. For observational,
-descriptive, replication or null-result work, choose the architecture that
-explains the actual question and evidence. Do not invent a bottleneck,
-intervention or positive discovery to fill a rhetorical slot.
+Before drafting, force the user's material into this chain. If one link is
+missing, mark it as missing rather than writing around it.
 
 ## Abstract
 
@@ -63,7 +61,7 @@ Avoid:
 
 ## Results
 
-For platform or method-development studies, a possible Results sequence is:
+Arrange Results as an evidence ladder:
 
 1. system, workflow or design space overview
 2. validation that the platform or assay is credible
@@ -72,9 +70,7 @@ For platform or method-development studies, a possible Results sequence is:
 5. mechanism, diagnostic analysis or interpretability
 6. scale-up, application, generalization or stress test
 
-For other study types, organize Results around the actual research questions
-and observations; do not add validation, baseline or scale-up sections solely
-to match this example. One possible subsection opening is:
+Subsection opening rule:
 
 `To test [question], we [action].`
 

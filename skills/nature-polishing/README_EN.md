@@ -14,7 +14,7 @@
 - For every Nature / Nature Portfolio target, apply a fast problem funnel, exact gap, literature tension, question-first novelty, and Introduction–Results alignment.
 - For every Nature / Nature Portfolio target, keep one main discovery, one or two decisive supports or boundaries, only necessary core numbers, and a bounded payoff in the abstract. These three defaults were initially distilled from published NMI papers, with the Results–Discussion guidance further reinforced by flagship Nature comparisons, and generalized as Nature-style guidance; they are not official policy.
 - Distinguish research-paper and methods-paper writing priorities.
-- Check AI-like phrasing, exaggerated claims, excessive causal language, and unnatural collocations.
+- Check exaggerated claims, excessive causal language, defensive phrasing, and unnatural collocations (for standalone de-AI-fication, run `academic-humanizer` or `lieflat-less-ai-tone` separately).
 - Sweep full or repeatedly revised manuscripts for terminology, unit, numeric-precision, and internal-claim drift.
 - Audit Results for main-text necessity: separate core discovery and necessary support from robustness, heterogeneity, and alternative inference; allocate material across main text, captions, and SI; and make every addition trigger a deletion or replacement check.
 
@@ -28,7 +28,7 @@
 
 - "Translate this Chinese Results paragraph into Nature-style English, keeping it conservative."
 - "Polish this abstract without changing facts or citation intent."
-- "This introduction sounds too AI-written; rebuild its logic and language."
+- "This introduction feels stilted and overly defensive; tighten its academic flow and phrasing." (Run `academic-humanizer` or `lieflat-less-ai-tone` separately afterward if AI-tell cleanup is also requested.)
 
 ## What You Need To Provide
 
@@ -52,6 +52,9 @@
 
 ## Related Skills
 
+- `academic-humanizer`: standalone post-writing/post-polishing English/bilingual academic de-AI-fication.
+- `lieflat-less-ai-tone`: standalone strict Chinese whitelist de-AI cleanup (no opportunistic polishing).
+- `humanizer-zh`: general Chinese de-templating.
 - `nature-writing`: section-level drafting and argument rebuilding.
 - `nature-response`: reviewer response and cover-letter language.
 - `nature-statistics`: statistical text, figure legends, and statistical reviewer responses.

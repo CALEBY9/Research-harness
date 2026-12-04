@@ -1,0 +1,4 @@
+interface:
+  display_name: "任务复盘与下一步"
+  short_description: "核对已完成任务的真实产出与验证证据，给出验收结论及一项下一步执行指令"
+  default_prompt: "用 $review-next 复盘刚完成的任务，核对实际产出和验证证据，给出验收结论及唯一推荐的下一步。"

@@ -16,13 +16,15 @@ deliverable before loading a mode; these are two depths of one design task.
 For a combined request, reuse the method decision and data audit when developing
 the plan. Do not invoke this skill again or require both outputs for one mode.
 Existing proposals can enter experiment-plan mode directly. Proposal/opening-report
-documents belong to `nature-proposal-writer`; execution and interpretation belong
+documents are drafted directly by the active host using the author's template; execution and interpretation belong
 to `nature-data-analysis`. Scientific value and unresolved contribution choices
 use `nature-scientific-insight` criteria, reusing sufficient prior judgments.
+For complete Research Methods prose based on an approved design or plan, hand
+off the approved choices to [nature-methods](../nature-methods/SKILL.md).
 
 ## Shared constraints
 
-For model-assisted initial planning and refinement, use the plan-refiner roles in
+For model-assisted initial planning and refinement, follow
 [the collaboration policy](../nature-shared/core/model-collaboration.md). Reuse
 the selected idea, source evidence and pilot results. Start with the decisive
 comparison and a minimal pilot; use its outcome to refine the larger plan.

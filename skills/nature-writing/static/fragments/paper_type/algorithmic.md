@@ -15,8 +15,4 @@ A procedure, tool, or system is proposed; the paper must show it performs reliab
 
 ## Module / pipeline writing
 
-For module-level writing (each component of a pipeline), open `references/method.md` for:
-
-- the three-element pattern (motivation, mechanism, evidence)
-- module-motivation templates
-- overview-template for the pipeline figure caption + first paragraph
+Use [nature-methods](../../../../nature-methods/SKILL.md) to describe implemented components and their actual evaluation in manuscript Methods.

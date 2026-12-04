@@ -1,30 +1,20 @@
 ---
 name: nature-research-discovery
-description: Develop environmental process hypotheses with distinguishing observations or minimal validation from supplied observations, data constraints or prior studies. Select automatically by the requested deliverable; broad topic scoping, field surveys and initial frameworks use academic-research-suite, while standalone novelty and research go/no-go judgments use nature-scientific-insight.
+description: Develop environmental process hypotheses with distinguishing observations or minimal validation from supplied observations, data constraints or prior studies. Select automatically by the requested deliverable; standalone novelty and research go/no-go judgments use nature-scientific-insight, and full method/experiment design uses nature-method-design.
 ---
 
 Use subagents only when the user explicitly requests delegation; otherwise perform role checks locally.
 
-Generate environment-science research ideas from: **$ARGUMENTS**
+Develop hypotheses from the observations, data constraints or prior studies supplied.
 
 ## Role in the Research Workflow
 
-`academic-research-suite` is the default owner for broad topic scoping, field
-surveys and initial frameworks, including environmental topics. Select this
-workflow automatically when the requested deliverable is to develop environmental
-process hypotheses and distinguishing observations or minimal validation from
-supplied observations, data constraints or prior studies. Infer the domain from
-the task and materials; do not require the author to classify the discipline or
-name a skill. Honor an explicit workflow choice within the requested scope.
-Reuse existing ARS sources and data constraints without running a second
-discovery cycle. Produce a small set of defensible, data-grounded candidates;
-a finished method or paper uses its corresponding owner.
+Broad topic scoping and exploratory literature lookups are handled directly by the active host via `nature-literature-kb`, `nature-academic-search`, and `nature-scientific-insight`. Select this workflow automatically when the requested deliverable is to develop environmental process hypotheses and distinguishing observations or minimal validation from supplied observations, data constraints or prior studies. Infer the domain from the task and materials; do not require the author to classify the discipline or name a skill. Honor an explicit workflow choice within the requested scope. Reuse existing literature sources and data constraints without running a second discovery cycle. Produce a small set of defensible, data-grounded candidates; a finished method or experiment plan uses `nature-method-design`, and manuscript prose uses `nature-writing`.
 
 Match the requested deliverable: a field map or candidate hypotheses, with the
 closest-prior evidence needed to ground them. A standalone novelty assessment
 uses `nature-scientific-insight`. A map-only request does not require generating or
-ranking ideas; an author-selected question can go directly to `nature-method-design` or
-`nature-method-design` (experiment-plan mode) through the router.
+ranking ideas; `nature-method-design` designs the full method and validation plan for an author-selected question.
 
 `nature-scientific-insight` owns scientific recommendation criteria. For candidate
 screening or ranking, read its

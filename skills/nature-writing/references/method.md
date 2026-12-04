@@ -1,4 +1,9 @@
-# Method Writing Guide
+# Writing Guide for Algorithmic Methods and Technical Modules
+
+Use these examples for manuscripts introducing a technical method or pipeline
+with implemented components. Start from the [Methods writing rules](../static/fragments/section/method.md).
+A pipeline figure is optional. Support any claimed technical advantage with a
+comparison the study actually performed.
 
 ## Contents
 

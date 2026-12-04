@@ -66,7 +66,7 @@ const INSTITUTIONAL_HOST_RE =
 const ROBOT_CHECK_RE =
   /captcha|are you a robot|cloudflare|verify you are human|unusual traffic|bot verification|challenge/i;
 
-// Slider/drag CAPTCHA signals — auto-attemptable, return regular verification status.
+// Slider/drag CAPTCHA signals — requires user verification, return regular verification status.
 const SLIDER_CAPTCHA_RE =
   /滑块验证|滑动验证|拖动滑块|拼图验证|请按住滑块|请拖动|请滑动|drag the slider|slide to verify|slide to unlock|slider verification/i;
 
@@ -106,9 +106,9 @@ export function classifyWall(url, title, bodyHint = "") {
     return { status: STATUS.SCIENCEDIRECT_ROBOT_CHECK, reason: "ScienceDirect robot check" };
   }
 
-  // 3. Slider / drag CAPTCHA — auto-attemptable, classify as publisher verification.
+  // 3. Slider / drag CAPTCHA — requires user verification, classify as publisher verification.
   if (SLIDER_CAPTCHA_RE.test(s)) {
-    return { status: STATUS.PUBLISHER_VERIFICATION_WAITING_USER, reason: "slider captcha — auto-attemptable" };
+    return { status: STATUS.PUBLISHER_VERIFICATION_WAITING_USER, reason: "slider captcha — requires user verification" };
   }
 
   // 4. Generic publisher verification (CAPTCHA / Cloudflare / bot check).

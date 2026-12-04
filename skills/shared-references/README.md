@@ -20,8 +20,8 @@
 | `kb-to-manuscript-evidence-bridge.md` | 本地文献候选的原文核验、跨文献综合和写作引用追溯；按任务复用证据记录 | `nature-literature-kb` / `research-agent` / `nature-literature-synthesis` |
 | `clean-final-language-gate.md` + `scripts/clean_final_scanner.py` | 成品稿/图表/投稿包过程语言泄漏门控、禁词族与可执行扫描器 | `codex-research-workflow` / `paper_review` / `paper_polish` / `nature-paper-format` / `paper_revision` / `submit_guide` |
 | `equation-semantic-integrity-gate.md` + `scripts/equation_semantic_gate.py` | 逐公式符号—定义—编号—模型—版本一致性门控，以及 production proof 更正分类 | Research workflow entry / `paper_revision` / `paper_review` / `paper_polish` / `nature-evidence-audit` |
-| `production-proof-integrity-gate.md` | production proof 的差异清点、公式、表格指标、引用闭合、跨文件版本、声明与逐页 QA 总门控 | Research workflow entry / `paper_revision`; delegates to `paper_review` / `nature-evidence-audit` / `nature-paper-format` |
-| `manuscript-revision-granularity-gate.md` | proof、小修、返修和 marked DOCX 的最小修订单元、editable/protected span、Track Changes 粒度、EndNote/reference-manager source-of-truth 与 round-trip 失败码 | Research workflow entry / `paper_revision` / `paper_polish` / `nature-paper-format`; handed to DOCX execution when marked output is required |
+| `production-proof-integrity-gate.md` | 清样差异、公式、表格指标、引用闭合、跨文件版本、声明与逐页 QA | `research-agent` → [`nature-evidence-audit` 清样模式](../nature-evidence-audit/references/production-proof.md)，按需调用 `nature-paper-format` |
+| `manuscript-revision-granularity-gate.md` | 清样、小修、返修和标记 DOCX 的最小修订范围及验证 | `nature-evidence-audit` 清样模式、`nature-paper-format`、`nature-response`，按需交接文件工具 |
 
 ## 为什么这样组织
 

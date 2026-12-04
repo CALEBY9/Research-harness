@@ -22,9 +22,9 @@ The order exists because steps 1-2 decide object sources and step 3 consumes tho
 
 ## Common Failure Mode: False Progress
 
-Do not create a "good enough" editable draft by rebuilding text and layout while cropping or approximating foreground assets. This is false progress: it may pass deterministic validation but it fails the object-source contract. Deterministic validation is a structure gate, not a waiver — `validation.json.passed=true` never makes a forbidden foreground fallback acceptable.
+Do not create a "good enough" editable draft by approximating complex foreground graphics with emojis or rough text symbols. This is false progress: it may pass deterministic validation while failing visual fidelity.
 
-When a page has complex foreground visuals, first prove the foreground asset workflow is feasible. If it is not, stop with a page failure before building `manifest.json`. Do not convert the missing workflow into a warning, a direct source crop, a native-shape approximation, an emoji/text-symbol substitute, or any other fallback.
+However, for clean, unoccluded photographic images, data plots, or screenshots where direct lossless cropping from `source.png` preserves exact fidelity better than generative AI redrawing, a direct `source.png` crop is allowed. Reserve the image-edit asset-sheet workflow for objects occluded by text/overlays or embedded in complex backgrounds requiring separation and inpainting; if that separation workflow is required for a complex occluded foreground asset and fails, stop with a page failure before building `manifest.json`.
 
 ## Pre-Decision: Page Inventory
 

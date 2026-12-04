@@ -121,7 +121,6 @@ R1-m1 [writing-clarity]
 ## Style rules
 
 - Keep tone formal, direct, and evidence-based.
-- Avoid em dashes, en dashes, and colons as routine prose punctuation. Prefer sentences, commas, semicolons, parentheses, or a short label followed by a new line. Keep necessary hyphens in compound terms and concern IDs. Preserve punctuation in faithful source text, formulas, identifiers, URLs, times, and required machine-readable syntax.
 - Make the scientific criticism as direct as the evidence warrants, but never use ridicule,
   hostility, insinuation, or exaggerated language as a substitute for severity.
 - Do not write as the authors.

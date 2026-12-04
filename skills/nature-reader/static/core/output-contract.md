@@ -35,6 +35,6 @@ Add `--strict` for a published or reusable artifact. The command checks delimite
 
 ## Tooling guidance
 
-- If the input is a PDF, load the `pdf` skill first for extraction and OCR guidance.
-- If the user asks for a richer browser view, use `web-artifacts-builder` or `frontend-design` only as a preview layer on top of the Markdown workflow.
+- If the input is a PDF, use the host's native PDF reading/rendering capability or PyMuPDF (`fitz`) / `pdfplumber` for extraction and visual page verification.
+- If the user asks for a browser-viewable preview, generate a standalone self-contained HTML preview layer (`reader.html`) alongside the Markdown workflow.
 - If the user wants citation-level grounding to original text, keep the source map explicit and do not lose the page or block IDs.

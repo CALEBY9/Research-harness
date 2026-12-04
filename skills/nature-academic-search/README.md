@@ -48,5 +48,5 @@
 ## 相关技能
 
 - 本技能 [CNS 模式](references/cns-citation/guide.md)：仅在明确要求该来源限制时使用。
-- `nature-literature-pipeline`：把一次性检索升级为持续文献监测。
+- 持续文献监测：可用当前宿主的原生定时调度功能配合 `nature-academic-search` 执行（原 `nature-literature-pipeline` 已归档）。
 - 本技能 [字段核验模式](references/reference-verification/guide.md)：复用查询记录逐条核查参考文献字段。

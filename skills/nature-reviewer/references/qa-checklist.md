@@ -61,7 +61,6 @@
 
 ## Style checks
 
-- Reviewer reports and synthesis avoid em dashes, en dashes, and colons as routine prose punctuation when a sentence boundary, comma, semicolon, parentheses, or a short label followed by a new line would be clearer.
 - Necessary hyphens in compound terms and stable IDs such as `R1-M1` remain intact.
 - Source-faithful titles, quotations, formulas, identifiers, URLs, times, and required machine-readable syntax are not altered merely to remove punctuation.
 
@@ -95,4 +94,3 @@
 - If the skill cannot isolate reviewer contexts, it must not label a multi-reviewer package mutually blind; use separate invocations or state the technical limitation.
 - Do not release the report when Major/Minor labels or Blocking flags conflict with their stated
   rationale, manuscript impact, or resolution test.
-- Do not release habitual dash-heavy or colon-heavy prose without first rewriting it with clearer sentence structure.

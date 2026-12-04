@@ -6,21 +6,19 @@ A researcher-led collection of skills for environmental and Earth sciences: wate
 
 Researchers retain control of scientific direction and central claims. The agent carries out authorized work while keeping source locations, uncertainties and contrary evidence visible.
 
-Use Research Agent as the single coordinating entry. ARS, writing, polishing and
-other skills are internal capabilities selected for the task; users need not
-operate them separately. The selected workflow moves from reading and reflection
-through broad exploration, focused evidence checks, pilots and plan refinement,
-then experiments, writing and figures; start wherever existing work permits.
-Model roles, connection requirements and validation limits are described in the
-[architecture guide](docs/architecture.md).
+Use Research Agent as the single coordinating entry. Method design, writing,
+polishing, standalone de-AI-fication and other skills are coordinated on demand;
+users need not operate them separately. The selected workflow moves from reading
+and reflection through broad exploration, focused evidence checks, method design
+and pilots, then experiments, writing, figures and independent de-AI cleanup;
+start wherever existing work permits. Model roles, Orca orchestration boundaries
+and validation limits are described in the [architecture guide](docs/architecture.md).
 
-The maintainer's multi-model allocation is opt-in: a fresh installation can use
-the current host without Gemini, Claude or CPA. To adopt that allocation, state
-it in your project instructions or request and supply your own configured access.
-An optional [model bridge](skills/research-agent/references/model-bridge.md) sends
-actual evidence, saves the response and returns control to Research Agent for
-factual review and delivery. It requires your configured model endpoint and access;
-installation does not supply accounts or quota.
+A fresh installation works directly with the current host without external bridges.
+Multi-agent collaboration is coordinated natively via local Orca desktop
+orchestration (`codex` / `antigravity` / `zcode`) per `skills/nature-shared/core/model-collaboration.md`;
+the legacy CPA proxy and `model_bridge.py` have been retired. Installation does
+not supply accounts or quota.
 
 ## Quick start
 
@@ -49,19 +47,19 @@ Try the [self-contained example](examples/research_brief.md), which includes Eng
 
 | Deliverable | Main skills |
 |---|---|
-| Topic development, literature landscapes and initial frameworks | academic-research-suite: selected ARS planning modes |
-| Scientific value, novelty and claim selection | nature-scientific-insight |
-| Process hypotheses from environmental observations | nature-research-discovery |
-| Methods and experiment plans | nature-method-design |
-| Search, citation checks, lawful full text and close reading | nature-academic-search, nature-downloader, nature-reader |
-| Analysis, statistical reporting, evidence audit and data availability | nature-data-analysis, nature-statistics, nature-evidence-audit, nature-data |
-| Scientific figures and presentations | nature-figure, nature-paper2ppt, nature-image2ppt |
-| Manuscripts, language editing and formatting | nature-writing, nature-polishing, nature-paper-format |
-| Proposals, referee-style review and response letters | nature-proposal-writer, nature-reviewer, nature-response |
-| Optional corpus integration and literature monitoring | nature-literature-kb, nature-literature-pipeline |
-| Requested skeptical critique, sourced decision support and writing-style DNA distillation | ai-skeptic, nature-decision, writing-dna-skill |
+| Topic development, literature scoping and scientific insight | `nature-literature-kb`, `nature-academic-search`, `nature-scientific-insight` |
+| Process hypotheses from environmental observations | `nature-research-discovery` |
+| Research method design, experiment plans and Methods drafting | `nature-method-design`, `nature-methods` |
+| Search, citation checks, lawful full text and close reading | `nature-academic-search`, `nature-downloader`, `nature-reader` |
+| Analysis, statistical reporting, evidence audit and data availability | `nature-data-analysis`, `nature-statistics`, `nature-evidence-audit`, `nature-data` |
+| Scientific figures and slide reconstruction | `nature-figure`, `nature-image2ppt` |
+| Manuscripts, language editing and formatting | `nature-writing`, `nature-polishing`, `nature-paper-format` |
+| Standalone de-AI-fication (never merged with polishing) | `academic-humanizer` (English/bilingual), `lieflat-less-ai-tone` (strict Chinese whitelist), `humanizer-zh` (general Chinese) |
+| Referee-style review, response letters and local corpus | `nature-reviewer`, `nature-response`, `nature-literature-kb` |
+| Requested post-task verification, acceptance and next-step planning | [review-next](skills/review-next/SKILL.md) |
+| Requested skeptical critique, sourced decision support and writing-style DNA distillation | `ai-skeptic`, `nature-decision`, `writing-dna-skill` |
 
-The collection also includes Chinese general editing and shared references. The [catalog](skills/catalog.json) declares 29 active skill entry points. The redundant ARS writing adapter was removed from the source tree; its history and attribution remain in Git. Its retired name still prevents installation and identifies stale installations. Skills are selected by deliverable; there is no mandatory end-to-end autonomous pipeline.
+The [catalog](skills/catalog.json) lists the active skill entry points (`nature-shared` and `shared-references` supply shared resources). `academic-research-suite` (ARS), `nature-proposal-writer`, `nature-paper2ppt`, and `nature-literature-pipeline` have been retired from the active distribution; their retired names remain in `inactive` to reject stale installations. Skills are selected by deliverable; there is no mandatory end-to-end autonomous pipeline.
 
 ## Optional dependencies
 
@@ -108,7 +106,7 @@ The pip command supplies the existing downloader's test dependencies; use a sepa
 
 ## Licensing and contributions
 
-Original contributions use [Apache-2.0](LICENSE). Third-party terms remain separate: ARS content uses CC BY-NC 4.0; Humanizer components retain MIT; Nature components retain Apache-2.0 and applicable embedded notices. The entire bundle must not be treated as unrestricted Apache-2.0 content. Read [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Original contributions use [Apache-2.0](LICENSE). Third-party terms remain separate: Humanizer components retain MIT; Writing DNA / `lieflat-less-ai-tone` use PolyForm Noncommercial 1.0.0; Nature components retain Apache-2.0 and applicable embedded notices. The entire bundle must not be treated as unrestricted Apache-2.0 content. Read [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Unlicensed `figures4papers` reference material is excluded from the current distribution. Older Git history has not been rewritten. No private research inputs or credentials are included.
 

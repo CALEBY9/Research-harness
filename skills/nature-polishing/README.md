@@ -14,7 +14,7 @@
 - 对所有 Nature / Nature Portfolio 目标的 Introduction，执行快速问题漏斗、精确 gap、文献张力、问题先行的 novelty 与 Introduction–Results 对齐检查。
 - 对所有 Nature / Nature Portfolio 目标的 Abstract，保留一个主发现、1–2 个决定性支撑或边界，只在数字定义或实质支撑核心 claim 时保留，并用有边界的意义句收尾。这三组默认最初来自 NMI 语料归纳，其中 Results–Discussion 又经旗舰 Nature 论文对照加强；它们均非官方规则。
 - 区分 research paper 与 methods paper 的写作重点。
-- 检查 AI 味、夸张声称、过度因果表达和不自然搭配。
+- 检查夸张声称、过度因果表达、防御性套话和不自然搭配（独立去 AI 痕迹请使用 `academic-humanizer` 或 `lieflat-less-ai-tone`）。
 - 对全文或多轮修改稿执行一致性扫描，定位术语、单位、数值精度和内部声称漂移。
 - 对 Results 执行主文必要性审计：区分核心发现、必要支撑与稳健性/异质性/替代推断，分配到主文、图注或 SI；每次新增文字都触发删除或替换检查。
 
@@ -28,7 +28,7 @@
 
 - “把这段中文结果翻译成 Nature 风格英文，保持克制。”
 - “润色 abstract，不要改变事实和引用意图。”
-- “这段 introduction 太像 AI 写的，帮我重构逻辑和语言。”
+- “这段 introduction 学术表达不够自然且有防御性套话，帮我重构语言衔接。”（若需专门去 AI 痕迹，润色后再交 `academic-humanizer` 或 `lieflat-less-ai-tone`）
 
 ## 你需要提供
 
@@ -52,6 +52,9 @@
 
 ## 相关技能
 
+- `academic-humanizer`：英文/双语学术去 AI 痕迹（独立后置工序，不与润色混跑）。
+- `lieflat-less-ai-tone`：中文严格白名单去 AI 痕迹（最小手术，绝不顺便润色）。
+- `humanizer-zh`：通用中文去模板化表达。
 - `nature-writing`：章节级起草和论证重建。
 - `nature-response`：返修回复信和 cover letter 语言。
 - `nature-statistics`：统计文本、图注和审稿统计回复。

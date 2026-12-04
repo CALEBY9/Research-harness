@@ -1,19 +1,13 @@
 ---
 name: nature-literature-synthesis
-description: Develop formal systematic-review protocols, screening and coding methods, evidence-synthesis assets, and meta-analysis or scientometric methodology. Exploratory literature landscapes use academic-research-suite; manuscript prose uses nature-writing and numerical execution uses nature-data-analysis.
+description: Develop formal systematic-review protocols, screening and coding methods, evidence-synthesis assets, and meta-analysis or scientometric methodology. Exploratory literature lookups use nature-literature-kb/nature-academic-search; manuscript prose uses nature-writing and numerical execution uses nature-data-analysis.
 ---
 
 Use subagents only when the user explicitly requests delegation; otherwise perform role checks locally.
 
 # Literature Synthesis — 系统综述 / 元研究 / LLM 流水线综述 (v1.0)
 
-Exploratory field surveys, related-work investigation and early literature
-frameworks use `academic-research-suite` (ARS). This skill owns formal review
-methodology and reproducible synthesis assets. Reuse existing ARS search records
-and source matrices where sufficient; disclose any missing protocol, screening
-or bias-assessment evidence rather than relabeling a survey as a systematic review.
-
-Develop synthesis methodology and evidence assets for: **$ARGUMENTS**
+Exploratory field surveys and related-work lookups are handled directly by the active host using `nature-literature-kb` and `nature-academic-search`. This skill owns formal review methodology and reproducible synthesis assets. Reuse existing search records and source matrices where sufficient; disclose any missing protocol, screening or bias-assessment evidence rather than relabeling a survey as a systematic review.
 
 ## Quick Trigger / Stop Card
 
@@ -46,7 +40,6 @@ Develop synthesis methodology and evidence assets for: **$ARGUMENTS**
 - 例: "Has a rapidly expanding modelling field delivered mechanistic understanding or mainly predictive performance?"
 - 投稿目标: *Nature / Science / Nature Communications* (因 broad readership)
 
-**举例**:大规模 LLM-augmented 文献流水线 + 领域宣告框架的实证检验类研究属于 **Type 3**——这是 leverage 最大但审稿标准也最严格的体裁。项目特定案例应放在 `_project_notes/<project>/`。
 
 ---
 
@@ -405,15 +398,6 @@ SLR / Meta 在 Nature 子刊允许较高引用密度 (80-150 in main),不像 pri
 
 ---
 
-## Step 9 — 项目特定建议 (此处不再嵌入)
-
-> 项目特定的投稿目标排序、必做事项、desk reject 警告、cover letter 论点等,已**移出本通用 skill**,保存在 `_project_notes/<project>/submission_strategy.md`。
->
-> Do not list project-specific cases in this generic skill.
-> 新项目使用本 skill 时,在 `_project_notes/` 下新建子目录,把项目特定判断写在那里——保持本 skill 主体的研究方向无关性。
-
----
-
 ## 与其他 skill 的接口
 
 按需使用 `nature-academic-search` 检索、`nature-reader` 核验关键论文的证据；
@@ -439,4 +423,4 @@ SLR / Meta 在 Nature 子刊允许较高引用密度 (80-150 in main),不像 pri
 - Stewart GB et al. (2023) Meta-research in environmental science: emerging standards
 - Wagner S et al. (2024) Reporting standards for LLM-augmented evidence synthesis (preprint)
 - Reichstein M et al. (2019) Deep learning and process understanding for data-driven Earth system science. *Nature* 566:195-204
-- Project-specific LLM extraction protocols should be documented in `_project_notes/<project>/` rather than embedded in this generic skill.
+- Project-specific LLM extraction protocols should be documented in the project's existing protocol or methods record.

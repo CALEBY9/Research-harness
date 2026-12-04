@@ -7,7 +7,7 @@ Use subagents only when the user explicitly requests delegation; otherwise perfo
 
 # Research Data Analysis — Reproducible, Evidence-Oriented
 
-Analyze research data from: **$ARGUMENTS**
+Use the data and analysis scope supplied for this request.
 
 ## Role in the Research Workflow
 
@@ -32,7 +32,8 @@ Complete the requested operation only. Use the corresponding owner for a needed 
 
 Boundary:
 
-- `nature-method-design` (experiment-plan mode) designs what evidence is needed.
+- `nature-method-design` designs the research methodology, baselines, and experiment/validation plan before data execution.
+- The approved study design defines the evidence needed. When an approved [Research Methods document](../nature-methods/SKILL.md) is available, use its operational definitions, samples, contrasts and validation plan as the analysis specification.
 - `nature-data-analysis` reads, checks, transforms, analyzes, visualizes, and reports the data.
 - Its completed-output mode interprets existing results as claim evidence, uncertainty, limitations and figure/table readiness without new computation.
 - `nature-evidence-audit` checks that data, scripts, commands, figures, tables, and claims are traceable and rerunnable.
@@ -276,7 +277,7 @@ Use explicit failure or return codes:
 - `ASSUMPTION_FAILED_NEEDS_ALTERNATIVE`
 - `RESULT_NOT_REPRODUCIBLE`
 - `CLAIM_INTERPRETATION_REQUIRED` — resolve within result-interpretation mode, without a self-handoff
-- `EXPERIMENT_PLAN_REQUIRED` — identify the design gap for `nature-method-design` (experiment-plan mode); do not launch a new stage automatically
+- `EXPERIMENT_PLAN_REQUIRED` — identify the missing comparison or design decision; do not launch a new stage automatically
 
 ## Key Rules
 

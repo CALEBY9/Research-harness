@@ -48,13 +48,13 @@
 
 ## Boundaries
 
-- The skill only reconstructs existing pages; use `nature-paper2ppt` to author a new deck from a paper, outline, or notes.
+- The skill only reconstructs existing pages; use `ppt-master` to author a new editable deck from a paper, outline, or notes.
 - Photos, complex illustrations, dense knowledge graphs, and visuals that cannot be measured reliably may remain partially image-based.
 - Low-resolution inputs, missing fonts, and complex curves limit reconstruction accuracy and require rendered comparison.
 - Online OCR sends the current task pages to Baidu services; use offline mode for sensitive material.
 
 ## Related Skills
 
-- `nature-paper2ppt`: author a new research-presentation deck from paper content.
+- `ppt-master`: author a new editable research-presentation deck from paper content.
 - `nature-figure`: generate or redraw publication-quality scientific figures and schematics.
 - `nature-reader`: first build full reading material and figure-text alignment for a scanned paper.

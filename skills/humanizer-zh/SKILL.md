@@ -1,6 +1,6 @@
 ---
 name: humanizer-zh
-description: 编辑中文通用文章、评论和文档中的空话、重复及模板化表达，让文字更自然，同时保留事实、确定程度和作者声音。学术去AI味默认用 nature-polishing 的 academic-humanization 模式；显式调用本技能或学术稿仍有中文表达问题时可使用。不用于判断作者身份或保证通过 AI 检测器。
+description: 编辑中文通用文章、评论和文档中的空话、重复及模板化表达，让文字更自然，同时保留事实、确定程度和作者声音。学术去AI痕迹独立使用 academic-humanizer（英文/双语）或 lieflat-less-ai-tone（中文严格白名单）；显式调用本技能或学术稿仍有中文表达问题时可使用。不用于判断作者身份或保证通过 AI 检测器。
 license: MIT
 metadata:
   trigger: 编辑或审阅中文文本，去除模板化表达

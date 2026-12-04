@@ -48,7 +48,8 @@ RULES: list[PatternRule] = [
     PatternRule("revision_response_leakage", "RECAST", r"\brevised manuscript\b", "Use 'the manuscript' only outside response materials."),
     PatternRule("revision_response_leakage", "RECAST", r"\bnew and revised\b", "Use the final scholarly concept."),
     PatternRule("revision_response_leakage", "REMOVE", r"根据审稿人|审稿人指出|审稿意见|回应审稿人", "Move reviewer-facing wording to response letter.", 0),
-    PatternRule("revision_response_leakage", "RECAST", r"原稿|原文|改为|修改为|标黄|修订", "Use clean final wording, not before/after wording.", 0),
+    PatternRule("wording_context", "REVIEW", r"原文", "Check whether the passage refers to a cited source.", 0),
+    PatternRule("revision_response_leakage", "RECAST", r"原稿|改为|修改为|标黄|修订", "Use clean final wording, not before/after wording.", 0),
 
     # Before/after and original-to-final process framing.
     PatternRule("before_after_process_framing", "RECAST", r"\bbased on the original\b", "State the final basis or data source directly."),
@@ -59,7 +60,7 @@ RULES: list[PatternRule] = [
     PatternRule("before_after_process_framing", "RECAST", r"\b(is|are) replaced by\b", "Describe the final model relation directly."),
     PatternRule("before_after_process_framing", "RECAST", r"\breplaces the original\b", "Describe the final model relation directly."),
     PatternRule("before_after_process_framing", "RECAST", r"\bretired from\b", "Move historical notation to supplement or omit."),
-    PatternRule("before_after_process_framing", "RECAST", r"\bnewly introduced\b", "Use 'the model includes' or the final concept."),
+    PatternRule("before_after_process_framing", "REVIEW", r"\bnewly introduced\b", "Review the term in its scientific context."),
     PatternRule("before_after_process_framing", "RECAST", r"\bintroduced only\b", "Use the final scope statement."),
 
     # Toolchain/runtime/implementation leakage.
@@ -75,7 +76,7 @@ RULES: list[PatternRule] = [
     PatternRule("tool_runtime_leakage", "REMOVE", r"\bInternal QA\b", "Move QA status to internal checklist."),
     PatternRule("tool_runtime_leakage", "REMOVE", r"\bartifact render\b", "Move renderer details to QA report."),
     PatternRule("tool_runtime_leakage", "REMOVE", r"\bWord-native PDF QA\b", "Move QA status to internal checklist."),
-    PatternRule("tool_runtime_leakage", "RECAST", r"\bworkflow\b", "Use a scientific process term only if this is the research object."),
+    PatternRule("tool_runtime_leakage", "REVIEW", r"\bworkflow\b", "Review the term in its scientific context."),
     PatternRule("tool_runtime_leakage", "REMOVE", r"\bworkspace\b", "Remove local working-environment language."),
 
     # Placeholders, internal codes, and local locators.
@@ -371,16 +372,22 @@ def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
         writer.writerows(rows)
 
 
-def write_report(path: Path, scanned: list[Path], hits: list[dict[str, str]]) -> None:
+def write_report(path: Path, scanned: list[Path], hits: list[dict[str, str]], incomplete: tuple[Path, ...] = ()) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     by_decision = Counter(row["decision"] for row in hits)
     by_risk = Counter(row["risk_type"] for row in hits)
+    blocking = sum(row["decision"] != "REVIEW" for row in hits)
+    verdict = "FAIL" if blocking else ("REVIEW" if hits else "PASS")
+    if incomplete:
+        verdict = "INCOMPLETE"
     lines = [
         "# Clean-Final Scanner Report",
         "",
         f"- Artifacts scanned: {len(scanned)}",
-        f"- High-risk hits: {len(hits)}",
-        f"- Verdict: {'FAIL' if hits else 'PASS'}",
+        f"- High-risk hits: {blocking}",
+        f"- Contextual wording hits: {len(hits) - blocking}",
+        f"- Verdict: {verdict}",
+        *(f"- Unscanned input: {item}" for item in incomplete),
         "",
         "## Counts By Decision",
         "",
@@ -431,27 +438,32 @@ def main(argv: list[str] | None = None) -> int:
 
     scanned = collect_paths(args.paths)
     hits: list[dict[str, str]] = []
-    unsupported: list[Path] = []
+    unsupported = [Path(item) for item in args.paths if not Path(item).exists()]
+    if not scanned and not unsupported:
+        unsupported = [Path(item) for item in args.paths]
     for path in scanned:
         extracted = list(iter_artifact_text(path))
+        hits.extend(scan_docx_structural(path))
         if not extracted:
             unsupported.append(path)
             continue
         for location, text in extracted:
             hits.extend(scan_record(path, location, text, rules))
-        hits.extend(scan_docx_structural(path))
 
     write_csv(Path(args.out_csv), hits)
-    write_report(Path(args.out_md), scanned, hits)
+    write_report(Path(args.out_md), scanned, hits, tuple(unsupported))
 
     print(f"artifacts_scanned={len(scanned)}")
-    print(f"high_risk_hits={len(hits)}")
+    blocking = sum(row["decision"] != "REVIEW" for row in hits)
+    print(f"high_risk_hits={blocking}")
+    print(f"wording_review_hits={len(hits) - blocking}")
     print(f"project_local_rules={len(extra_rules)}")
     print(f"csv={args.out_csv}")
     print(f"report={args.out_md}")
     if unsupported:
         print(f"unsupported_or_empty={len(unsupported)}")
-    if hits and not args.no_fail:
+        return 1
+    if blocking and not args.no_fail:
         return 2
     return 0
 

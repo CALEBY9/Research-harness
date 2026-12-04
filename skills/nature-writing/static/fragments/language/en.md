@@ -4,10 +4,10 @@ When the source notes are already in English, default to standard scientific-Eng
 
 ## Sentence rules
 
-- Aim for `10-30` word sentences in drafts.
+- Vary sentence length naturally for clarity and rhythm; keep each sentence focused on one clear proposition rather than packing unrelated clauses together.
 - One main proposition per sentence; split if the sentence carries two.
 - Prefer subject-verb-object order. Avoid stacked prepositional chains.
-- Avoid em dashes as prose punctuation in drafts unless the user explicitly asks. Use commas, parentheses, or short sentences.
+- Use em dashes sparingly where genuinely helpful for parenthetical clarity, rather than as a habitual crutch.
 
 ## Paragraph rules
 
@@ -19,5 +19,5 @@ When the source notes are already in English, default to standard scientific-Eng
 ## Diction
 
 - Calibrate verbs to evidence strength (`show` / `suggest` / `may`).
-- Avoid marketing verbs (`leverages`, `enables`, `empowers`) unless they carry concrete information.
+- Avoid empty marketing verbs (`leverages`, `empowers`) unless they carry concrete technical meaning.
 - Avoid universal claims (`always`, `never`, `comprehensive`).

@@ -26,14 +26,4 @@ In a methods paper, Results must answer:
 
 Bare "we obtain higher accuracy" without baseline + setup + statistical handling is insufficient.
 
-## Methods section depth
-
-Be explicit about:
-
-- axioms, conditions, and assumptions
-- hardware and software environment
-- mathematical derivations
-- evaluation protocol: datasets, baselines, metrics, splits, hyperparameters
-- failure modes and out-of-scope conditions
-
-When drafting a method, also open `references/method.md` for module-motivation and three-elements patterns.
+Use [nature-methods](../../../../nature-methods/SKILL.md) for the manuscript Methods, including the study's actual evaluation design and implementation details.

@@ -35,10 +35,7 @@ Unlike nature-writing or nature-figure, nature-response has no fragment axis. It
 - **decision type** — minor revision, major revision, revise-and-resubmit, transfer after review, or unclear.
 - **user language** — if the user writes Chinese, also produce the 中文核对 block.
 
-Decision type is a required intake gate for normal revision work. First extract it from an
-editor decision letter when available. If it is still unclear, ask the user whether this is a
-`Major Revision` or `Minor Revision` before drafting a response strategy or response prose. Do
-not infer the decision from the number, tone, or apparent difficulty of reviewer comments.
+Decision type informs the package strategy. First extract it from an editor decision letter or user wording when supplied. If unclear while the user has provided reviewer comments and requested a draft, proceed to draft reviewer-isolated responses anchored to per-item scientific evidence and flag `Decision type: Pending confirmation (Major Revision vs Minor Revision)` prominently at the top rather than dead-stopping. Do not guess or lock the final package posture from comment count or tone alone.
 
 Use `references/intake-and-routing.md` to fix the task mode, minimum inputs, and readiness state before drafting. Route appeal-like cases separately; do not draft an appeal as the default path.
 
@@ -76,4 +73,3 @@ The files under `references/` and `templates/` are deep resources, not defaults.
 - The static layer is versioned and reviewable; the core stays small for a normal response.
 - The dynamic layer keeps each invocation cheap: the difficult-case, taxonomy, and QA depth load only when a step needs them.
 - The router itself is short on purpose. Update fragments and references, not this file, when adding scope.
-- This structure mirrors `nature-writing`, `nature-polishing`, `nature-reader`, `nature-paper2ppt`, `nature-figure`, and `nature-academic-search`.

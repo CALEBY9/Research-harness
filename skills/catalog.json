@@ -1,8 +1,9 @@
 {
   "active": [
-    "academic-research-suite",
+    "academic-humanizer",
     "ai-skeptic",
     "humanizer-zh",
+    "lieflat-less-ai-tone",
     "nature-academic-search",
     "nature-data",
     "nature-data-analysis",
@@ -12,13 +13,11 @@
     "nature-figure",
     "nature-image2ppt",
     "nature-literature-kb",
-    "nature-literature-pipeline",
     "nature-literature-synthesis",
     "nature-method-design",
+    "nature-methods",
     "nature-paper-format",
-    "nature-paper2ppt",
     "nature-polishing",
-    "nature-proposal-writer",
     "nature-reader",
     "nature-research-discovery",
     "nature-response",
@@ -28,11 +27,17 @@
     "nature-statistics",
     "nature-writing",
     "research-agent",
-    "writing-dna-skill",
-    "lieflat-less-ai-tone"
+    "review-next",
+    "writing-dna-skill"
   ],
-  "inactive": ["ars-academic-writing"],
+  "inactive": [
+    "ars-academic-writing",
+    "academic-research-suite",
+    "nature-literature-pipeline",
+    "nature-paper2ppt",
+    "nature-proposal-writer"
+  ],
   "shared": ["nature-shared", "shared-references"],
-  "support_files": ["LICENSE", "THIRD_PARTY_NOTICES.md", "skills/NATURE_LICENSE", "skills/writing-dna-skill/LICENSE", "skills/writing-dna-skill/NOTICE"],
+  "support_files": ["LICENSE", "THIRD_PARTY_NOTICES.md", "skills/NATURE_LICENSE", "skills/writing-dna-skill/NOTICE"],
   "exclude": ["skills/nature-figure/assets/figures4papers"]
 }

@@ -40,7 +40,7 @@ If the image source, article title, venue, year, or figure ID is unknown, mark i
 Canonical shared root and active manifest:
 
 ```text
-D:\03_Agent4Science\01_LLM-knowledge_base\research_wiki\figureCorpus\
+D:\03_Agent4Sci\01_LLM-knowledge_base\research_wiki\figureCorpus\
 └── 02_index\REFERENCE_FIGURE_MANIFEST.csv
 ```
 

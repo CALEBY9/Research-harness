@@ -21,7 +21,7 @@ The file must contain:
 
 - title and evidence-status header;
 - input scope and paper-type classification;
-- Sections 01-16 in order;
+- Sections 01-16 in order for a full card, or the applicable sections in their original order for a scoped card;
 - source pointers for substantive paper-derived claims;
 - provenance labels for external facts, analysis, hypotheses, and user-supplied judgments;
 - explicit `Not applicable` or `Not assessable` markers where needed.

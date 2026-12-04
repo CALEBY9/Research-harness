@@ -48,5 +48,5 @@
 ## Related Skills
 
 - [CNS mode](references/cns-citation/guide.md) within this skill: use only for an explicit source restriction.
-- `nature-literature-pipeline`: turn one-off search into ongoing literature monitoring.
+- Ongoing literature monitoring: pair the active host's native scheduler with `nature-academic-search` (`nature-literature-pipeline` has been archived).
 - [Field-verification mode](references/reference-verification/guide.md) within this skill: reuse lookup records to compare metadata.

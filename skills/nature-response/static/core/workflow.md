@@ -6,20 +6,15 @@ The skill may receive: pasted editorial decision or revision-invitation email; e
 
 If reviewer boundaries or comment segmentation are ambiguous, flag the ambiguity instead of inventing reviewer structure.
 
-## Decision-type gate and revision strategy
+## Decision-type handling and revision strategy
 
-For normal revision-response work, determine the editorial decision before drafting the response
-strategy or response prose:
+For normal revision-response work, extract the editorial decision before finalizing package strategy:
 
 1. Use an explicit label in the editor decision letter or revision invitation when supplied.
 2. Normalize informal author wording such as `major review` and `minor review` to `Major Revision`
    and `Minor Revision` when the meaning is unambiguous.
-3. If the decision remains unclear, ask one concise question in the user's language and pause:
-   `这是 Major Revision（大修）还是 Minor Revision（小修）？如果决定信没有明确写，请把决定信发给我，我帮你判断。`
-   English default: `Is this a Major Revision or a Minor Revision? If the decision letter does
-   not state it clearly, please send it and I can help classify the decision.`
-4. Do not infer the decision type from comment count, reviewer tone, requested workload, or the
-   apparent severity of individual comments.
+3. If the decision remains unclear while the user supplied reviewer comments and wants a draft, do not dead-stop: draft reviewer-isolated responses based on per-item scientific evidence, mark `Decision type: Pending confirmation (Major vs Minor)` at the top, and include a concise confirmation prompt (`这是 Major Revision（大修）还是 Minor Revision（小修）？若决定信未写明，可发我一起判断。`).
+4. Do not infer or lock the final editorial decision type from comment count, reviewer tone, requested workload, or the apparent severity of individual comments.
 
 After the gate is resolved, use the corresponding default strategy:
 
@@ -36,7 +31,7 @@ Minor Revision. Journal instructions and explicit editor directions override the
 
 1. Identify task mode and input readiness: `draft`, `audit`, `revise`, `triage-only`, `cover-letter`, `revision-package`, `latex-template`, or `appeal-like`.
 2. If the input is a pasted journal email, automatically extract manuscript title, manuscript ID, journal, decision type, editor instructions, reviewer-report boundaries, required revision files, deadline, reviewer-visibility rules, and portal-specific constraints before drafting.
-3. Pass the decision-type gate. For normal revision modes, pause and ask the user when the decision remains unclear; do not draft a generic response that silently treats Major and Minor Revision as equivalent.
+3. Resolve the decision type when supplied; if unclear, label it as pending confirmation at the top and proceed with evidence-grounded reviewer-isolated drafting rather than treating Major and Minor Revision as equivalent.
 4. Select the decision-specific package strategy while preserving item-level severity.
 5. Extract editor instructions first and assign IDs such as `E.1`, then split reviewer comments with IDs such as `R1.1`, `R1.2`, and `R2.1`.
 6. Classify each item by category, severity, action label, work status, required input, expected output, finalization-blocking state, package readiness, and risk.

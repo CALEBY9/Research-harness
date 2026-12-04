@@ -49,7 +49,7 @@ Add `--render-dir WORKDIR/rendered-pages` when visual page review is needed. Ins
 
 For source-map input, also inspect `locator_summary` and `unlocated_blocks`. Only records under `pages` have verified positive PDF page locators. Missing or invalid page locators remain in `unlocated_blocks` with an explicit status and must be cited structurally, never as page 1.
 
-Never write inline Python, a temporary extraction script, or a replacement script during a Paper Card run. Never patch the bundled scripts during a normal Paper Card run. Modify these scripts only when the user explicitly asks to develop, debug, or improve the skill itself.
+Prefer the bundled script first; if it misses journal-specific layouts or captions (for example, labels split across columns), fall back to the host's native PDF reading or a minimal read-only PyMuPDF script without modifying skill source files.
 
 Use this fixed locator state machine:
 
@@ -57,7 +57,7 @@ Use this fixed locator state machine:
 - `structure-grounded`: page extraction is unreliable, but reliable sections, figures, tables, equations, source blocks, or full text remain available. Do not emit page-number citations.
 - `source-limited`: only an abstract, metadata, or user-provided excerpt is reliable. Do not emit page-number citations or infer unseen evidence.
 
-If preparation fails, record the failure. Prefer an existing `nature-reader` source map or the environment PDF/OCR capability, but do not create a replacement script. Then enter the strongest supported fallback mode.
+If preparation fails or drops captions/text, record the gap and recover the missing passages using an existing `nature-reader` source map, the host's native PDF/OCR capability, or a minimal read-only PyMuPDF inspection script (without modifying skill source files), then enter the strongest supported mode.
 
 ### 3. Classify the paper type
 
@@ -88,7 +88,7 @@ Then build a compact claim-evidence matrix linking each central claim to the evi
 
 Use external search only for Section 04, Section 15, bibliographic verification, or an explicit novelty check. Never present the paper's own related-work narrative as independently verified field history. Record whether the context mode is `paper-only`, `targeted external check`, or `externally verified`.
 
-### 5. Generate the fixed Sections 01-16 Paper Card
+### 5. Generate the structured Paper Card
 
 Apply, in order:
 
@@ -99,7 +99,7 @@ Apply, in order:
 
 Read [references/evidence-and-provenance.md](references/evidence-and-provenance.md) before making analytical or externally verified claims. Read [references/card-schema.md](references/card-schema.md) when drafting the final Markdown. Read [references/research-idea-gates.md](references/research-idea-gates.md) before writing Section 16.
 
-Write a real Markdown artifact, defaulting to `paper-card.md`. Keep all 16 numbered sections in order, but write `Not applicable` or `Not assessable` instead of inventing content.
+Write a real Markdown artifact, defaulting to `paper-card.md`. Use Sections 01–16 as the default framework; omit or keep brief any section that clearly does not apply to the paper/request, or mark genuinely missing evidence `Not assessable from supplied material` instead of inventing content.
 
 Match the user's language by default. The skill source and schema remain English, but localize the Paper Card headings and prose when the user writes in another language. Preserve canonical technical terms and formulas.
 
@@ -124,6 +124,8 @@ python "MODE_DIR/scripts/audit_paper_card.py" \
   --report WORKDIR/audit-report.json
 ```
 
+For a scoped card that omits inapplicable numbered sections, pass `--partial` to the auditor. Keep the original section numbers and declare the reading scope. The default audit checks the complete 01–16 schema.
+
 Replace the last value with the actual canonical mode. Treat audit errors as blockers. Review warnings with scientific judgment rather than suppressing them mechanically.
 
 Also verify:
@@ -135,17 +137,14 @@ Also verify:
 - author statements are separated from Agent analysis;
 - external field-history claims have external citations or are marked unverified;
 - proposed ideas are hypotheses, not novelty claims;
-- Sections 17 and 18 do not exist;
 - no academic-English collection, comprehension quiz, or public-article draft was added.
 
-If the auditor itself cannot run, state that failure and manually apply only its documented checks. Do not write a substitute auditor.
+If the auditor itself cannot run, state that failure and manually apply only its documented checks.
 
-## Script red lines
+## Script hygiene
 
 - Do not resolve bundled scripts relative to the user's current working directory.
-- Do not write or execute inline Python as a substitute for either bundled script.
-- Do not create `extract_pdf.py`, `parse_paper.py`, or another one-off replacement.
-- Do not patch skill code during a normal Paper Card generation request.
+- Do not patch bundled skill source code during a normal Paper Card generation request; keep any fallback PyMuPDF read-only helper minimal and temporary.
 - Do not fabricate page numbers when preparation fails.
 - Do not remove all grounding in fallback mode; use structural locators or explicit source-scope locators.
 
@@ -154,7 +153,5 @@ If the auditor itself cannot run, state that failure and manually apply only its
 - Use `nature-reader` for full-text bilingual reading artifacts, extraction, and stable source maps.
 - Use `nature-academic-search` when external literature is needed to verify field history or knowledge connections.
 - Use `nature-reviewer` for formal reviewer-style manuscript assessment.
-- Use `nature-literature-pipeline` for batch discovery and lightweight monitoring notes.
-- Use `nature-paper2ppt` when the requested end product is a presentation.
 
 Do not silently switch the requested Paper Card into any of these outputs.

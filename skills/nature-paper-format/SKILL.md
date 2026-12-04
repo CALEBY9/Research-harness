@@ -3,11 +3,7 @@ name: nature-paper-format
 description: Audit, repair, or convert academic DOCX, LaTeX, Markdown, Quarto, or Pandoc formatting, including templates, references, headings, equations, figures, tables, captions, pagination, and page-level QA. Use for journal, thesis, or course format compliance and clean-final layout repair; not for substantive prose revision.
 ---
 
-Use subagents only when the user explicitly requests delegation; otherwise perform role checks locally.
-
 # Paper Format — 投稿前排版与格式审计
-
-Format or audit manuscript materials for: **$ARGUMENTS**
 
 ## Quick Trigger / Stop Card
 
@@ -25,6 +21,12 @@ Format or audit manuscript materials for: **$ARGUMENTS**
 Complete the requested operation only. Use the corresponding owner for a needed handoff within the user's authorized scope; these skills are not a mandatory stage chain.
 
 Use `nature-paper-format` after the manuscript content is scientifically stable and before final submission packaging.
+
+For a publisher proof, inspect the publisher's exact rendered artifact. The
+[production proof mode](../nature-evidence-audit/references/production-proof.md)
+provides a local PDF page-render option and the handoff for page locators. Record
+the proof hash and inspected pages. Inspect affected pages and every in-scope
+page for final approval; a Word export or extraction report cannot clear this QA.
 
 For LaTeX float placement or sparse-page defects, resolve installed
 `nature-polishing` through the skill catalogue and reuse its
@@ -59,12 +61,12 @@ If the target journal, course rubric, school manual, or style guide is missing a
 - 正文引用与参考文献样式转换或审计
 - 图题、表题、编号、注释、补充材料标签格式
 - 统计符号、p 值、单位、数学表达式的格式一致性
-- 行距、缩进、页边距、行号、页码、脚注/尾注等版式检查；用户未另行指定时默认行距为 1.25
+- 行距、缩进、页边距、行号、页码、脚注/尾注等版式检查；中文学位论文或通用学术文稿未另行指定时可参考 1.25 倍行距，国际期刊遵循目标刊模板
 - 双盲匿名化与隐藏元数据清理清单
 - Word/DOCX 结构化重排流程，包括 Pandoc/Quarto 中间稿、`reference.docx` 样式模板、`.bib + CSL` 引用渲染、Word/PDF 页级 QA
 - 排版质量诊断，包括 heading/style collapse、手动空格缩进、表格伪装成段落、公式编号漂移、caption/cross-reference 断裂、浮动体拥挤、分页和对象环绕问题
-- MathType 公式排版，包括独立公式自动居中、公式编号右对齐、正文内非独立公式变量转换为 MathType/Word equation-compatible inline math objects
-- 图表整合、分页与标题样式 QA，包括每个带编号的图/表是否至少在正文中引用一次，图和表对象及其图题/表题/图注是否居中，表格跨页时表头/断行/注释是否合规，以及 caption 字号是否比正文小一级；用户未另行指定且无目标模板覆盖时，英文正文按 Times New Roman 11 pt、英文图表标题/图注按 Times New Roman 10 pt 检查
+- MathType 公式排版（仅在学位论文或项目明确要求 MathType 时强制）：包括独立公式自动居中、公式编号右对齐、正文内非独立公式变量转换为 MathType/Word equation-compatible inline math objects
+- 图表整合、分页与标题样式 QA，包括每个带编号的图/表是否至少在正文中引用一次，图和表对象及其图题/表题/图注是否居中，表格跨页时表头/断行/注释是否合规，以及 caption 字号是否比正文小一级；仅在中文学位论文或无目标模板的通用 `gb7713` 轮廓下，英文正文可参考 Times New Roman 11 pt、图题/表题按 10 pt 检查，国际期刊与 LaTeX 稿以目标期刊官方样式为准
 - 章节标题规范 QA，包括 heading levels、编号、大小写、加粗/斜体、段前段后、keep-with-next、自动目录/导航结构和模板样式名是否一致
 - 可复现渲染路径选择，包括 journal template、native Word styles、LaTeX class、Quarto/Pandoc、R Markdown/rticles、Manubot-like Markdown pipelines 的取舍
 
@@ -87,14 +89,14 @@ If the target journal, course rubric, school manual, or style guide is missing a
 - If the user asks to improve poor formatting, do not call the result submission-ready until the final rendered artifact has been visually or mechanically inspected.
 - When the user or project requires MathType formatting, do not substitute plain italic text, manually spaced formula lines, or screenshots for editable equation objects. If MathType or an equivalent Word equation-compatible path is unavailable, return `MATHTYPE_REQUIRED_BUT_UNAVAILABLE`.
 - When the user or project requires MathType formatting, table symbols are in scope. Variables in table cells, symbol columns, parameter notes, and table notes must be MathType/Word equation-compatible inline objects, not plain ASCII placeholders such as `INV_natural_bio_R`, `Q_green,ded,s`, `EF_MEF`, or Greek-name strings.
-- When the project or user specifies body/caption typography, check it mechanically where possible. If no verified target template overrides the workspace default, English/Latin body text is Times New Roman 11 pt and English/Latin figure/table titles, captions, and figure notes are Times New Roman 10 pt: one point smaller than body text, centered, and styled through caption/note styles rather than manual direct formatting.
+- When the project, thesis manual, or `gb7713` profile specifies body/caption typography, check it mechanically where possible. For Chinese theses or generic `gb7713` DOCX checks without a template override, English/Latin body text defaults to Times New Roman 11 pt and English/Latin figure/table titles, captions, and figure notes to Times New Roman 10 pt; for international journals (Nature/SCI/LaTeX), follow the target journal's own typography and spacing rules.
 - Every numbered figure and table retained in the manuscript must be cited at least once in ordinary body prose outside its caption, table cells, and lists of figures/tables. The callout must use the correct figure/table label and must connect the display item to a claim, comparison, method step, robustness check, or boundary; an uncited display item is a blocking manuscript-integration defect.
 - Center the display item as well as its text: inline figure container paragraphs, Word table objects, figure/table titles, captions, and figure notes must all be centered unless a verified target template explicitly requires another alignment. Caption centering alone does not prove that the figure or table itself is centered.
 - For DOCX academic manuscripts, all ordinary body-text paragraphs must be justified on both margins unless a verified target template explicitly overrides it. Headings, captions, equations, figure/table notes, references, and table cells may have role-specific alignment, but body prose must not be left-aligned by accident.
 - Figure explanatory notes are not ordinary body prose: a `Note:` paragraph that explains a figure must be centered and caption/note sized unless the target template says otherwise. Table notes may follow the table-note rule, but figure notes must not be left-aligned or justified by default.
 - Captions, figure notes, table notes, equation explanations, and ordinary body text must never use Heading styles or non-body outline levels. Only true section headings may appear in Word Navigation Pane / TOC. Before finalizing DOCX, verify non-heading paragraphs have body-text outline level.
 - True section headings must use the template heading hierarchy, not only direct bold/spacing. In appendices and supplementary files, exact section labels such as `Appendix A.`, `A.1`, `B.2`, and `B.2.1` should be Heading/outline paragraphs; prose that merely begins with words such as `Appendix B-1 covers...` must remain body text.
-- If the target journal/template does not specify line spacing, use 1.25 as the default manuscript line spacing and check it through paragraph styles where possible.
+- If the target journal/template does not specify line spacing (and the `gb7713`/thesis profile is active), use 1.25 as the baseline manuscript line spacing; otherwise follow the target journal's spacing (e.g., double-spaced submission drafts for international journals).
 - Do not approve table layout from DOCX structure alone. Inspect the rendered Word/PDF pagination for every table, especially long tables, table notes, repeated headers, and page-break behavior.
 
 ## Workflow
@@ -216,17 +218,17 @@ Rules:
 - Final tables must be real Word tables, not paragraph lists. Use journal-compliant table styling, including three-line tables when required, explicit widths, table notes, units, and cross-page behavior.
 - Automatically inspect table pagination in the rendered Word/PDF artifact. For each table, record whether it fits on one page, crosses pages, repeats headers when needed, keeps captions and notes with the relevant table segment, avoids orphaned rows/captions, and follows the journal rule on row splitting.
 - Check figure, table, and equation captions plus cross-references in Word after updating fields and lists. For every detected figure/table label, verify at least one matching callout in ordinary body prose; captions, lists of figures/tables, and table-cell text do not satisfy this requirement.
-- Center and verify both the display objects and their associated text: inline figure container paragraphs, Word table objects, figure/table titles, captions, and figure notes. Unless the target journal/template specifies otherwise, use Times New Roman 11 pt for English/Latin body text and Times New Roman 10 pt for English/Latin figure/table titles, captions, and figure notes; do not leave captions in body-text size.
+- Center and verify both display objects and their associated text when required by the target template or `gb7713` profile. For Chinese theses/generic `gb7713` DOCX without template overrides, use Times New Roman 11 pt for English/Latin body text and 10 pt for captions/notes; follow the target journal's font and alignment rules for international SCI/LaTeX manuscripts.
 - Set figure explanatory `Note:` paragraphs as centered note/caption paragraphs. They must not inherit Heading styles or appear in the Word Navigation Pane.
 - Apply section headings through template heading styles, not direct formatting. Verify heading levels, numbering, capitalization, spacing before/after, keep-with-next behavior, and TOC/navigation structure against the target guideline.
 - Explicitly demote non-heading paragraphs to body-text outline level after formatting. This includes captions, figure notes, table notes, equation explanations, and ordinary body prose; otherwise Word may incorrectly list them as headings even if they look visually correct. Also verify the reverse: real section labels are not left as body paragraphs with only manual bold/spacing.
-- Set and verify line spacing through paragraph styles. Unless the target journal/template specifies otherwise, default to 1.25 line spacing for manuscript text and flag mixed or directly formatted line spacing.
+- Set and verify line spacing through paragraph styles matching the target journal/template (use 1.25 for Chinese theses or `gb7713` profiles unless overridden) and flag unintended mixed or direct-formatted spacing.
 - For DOCX thesis/manuscript page numbers, verify the front-matter/body boundary in Word, not only the existence of `PAGE` fields. If front matter should be unnumbered and the body starts at the introduction, keep cover/abstract/TOC footers blank, set the introduction page to start at `1` when required, and ensure every following body page uses a centered bottom `PAGE` field with continuous numbering. Watch for the Word trap where the introduction's first-page footer has `1` but the next section's primary footer is empty or still linked to a blank previous footer.
 - Page-number QA must include rendered PDF footer inspection or footer crops for boundary pages: cover/abstract/TOC, first body page, the page immediately after the first body page, and the last page. A Word field count alone is insufficient because different-first-page footers and linked section footers can hide missing page numbers.
 - For long manuscripts, run a calibration render on 1-3 representative pages or sections before full conversion when feasible: title/abstract, one equation-heavy section, one table/figure-heavy section, and one references page.
 - Keep QA reports, defect ledgers, and conversion notes outside the clean manuscript, using the project's existing report/check directory. For a new project, use content-specific names such as `layout_checks` or `revision_records`.
 - Final acceptance requires Word-to-PDF visual QA for TOC, equation numbering, figure/table numbering, table rules, headers/footers, section breaks, page numbers, fonts, line spacing, object wrapping, and text overlap.
-- Before calling a DOCX submission-ready, run the Clean-Final Language Gate in `../shared-references/clean-final-language-gate.md` and scanner `../shared-references/scripts/clean_final_scanner.py` over the clean manuscript, tables, captions, and display items. Do not rely on formatting checks alone; process-language leakage is a submission blocker.
+- Before calling a DOCX submission-ready, run the Clean-Final Language Gate in `../shared-references/clean-final-language-gate.md` and scanner `../shared-references/scripts/clean_final_scanner.py` over the clean manuscript, tables, captions, and display items. Structural hits (comments, tracked changes, TODOs, local file paths) are blocking; generic prose-word hits (such as `workflow` or `newly introduced`) are human-review hints rather than automatic blockers when used legitimately in academic prose.
 
 ### Step 0.52: Artifact Lifecycle and Filename Gate
 
@@ -264,10 +266,10 @@ Use the bridge when all or most of these are true:
 Bridge target:
 
 ```text
-D:\03_AI4Science\00_master-thesis-studio
+D:\03_Agent4Sci\00_thesis-worspace
 ```
 
-Before using the bridge, verify the adapter command exists with `Test-Path "D:\03_AI4Science\00_master-thesis-studio\scripts\build_output.py"`. If it is missing, return `MTS_WORKSPACE_MISSING` and continue with the native `nature-paper-format` audit/manual Word or `docx_layout_audit.py` route; do not claim bridge QA ran.
+Before using the bridge, verify the adapter command exists with `Test-Path "D:\03_Agent4Sci\00_thesis-worspace\scripts\build_output.py"`. If it is missing, return `MTS_WORKSPACE_MISSING` and continue with the native `nature-paper-format` audit/manual Word or `docx_layout_audit.py` route; do not claim bridge QA ran.
 
 Bridge input contract:
 
@@ -285,7 +287,7 @@ QA mode: audit-only / candidate / final
 Preferred execution command:
 
 ```powershell
-python "D:\03_AI4Science\00_master-thesis-studio\scripts\build_output.py" <project_dir> --format word --name v3.2_format --qa --core-change format
+python "D:\03_Agent4Sci\00_thesis-worspace\scripts\build_output.py" <project_dir> --format word --name v3.2_format --qa --core-change format
 ```
 
 Expected bridge outputs for new workspaces (existing `10_output/` workspaces retain `current/` and `qa/` paths):
@@ -309,17 +311,16 @@ Failure codes:
 
 ### Step 0.55: Runnable DOCX Layout Audit
 
-When a `.docx` manuscript exists, run the local layout checker before any submission-ready claim:
+When a `.docx` manuscript exists, run the local layout checker before any submission-ready claim. Adjust profile/typography/MathType flags to match the actual deliverable (the example below shows a Chinese thesis / `gb7713` MathType configuration; omit `--require-mathtype`, `--require-inline-math`, or `gb7713` defaults for international journals unless explicitly required):
 
 ```powershell
-python C:\Users\Administrator\.agents\skills\nature-paper-format\scripts\docx_layout_audit.py manuscript.docx --out-dir qa\layout_audit --academic-profile gb7713 --english-font-name "Times New Roman" --body-font-pt 11 --caption-font-pt 10 --caption-size-delta-pt 1 --display-item-alignment center --require-mathtype --require-inline-math --submission-ready --use-word-com --export-pdf
+python <skill-dir>/scripts/docx_layout_audit.py manuscript.docx --out-dir qa\layout_audit --academic-profile gb7713 --english-font-name "Times New Roman" --body-font-pt 11 --caption-font-pt 10 --caption-size-delta-pt 1 --display-item-alignment center --require-mathtype --require-inline-math --submission-ready --use-word-com --export-pdf
 ```
 
-Use the flags conservatively:
+Use the flags accurately for the deliverable:
 
-- Use `--academic-profile gb7713` when no target journal is supplied and the user asks for generic academic-paper layout; use `--academic-profile ieee` for IEEE-style engineering papers; use `--academic-profile journal` only when exact journal instructions or templates are being checked separately.
-- Omit `--require-mathtype` only when the target journal/project does not require MathType or Word equation-compatible objects.
-- Omit `--require-inline-math` only when inline variables are explicitly allowed as ordinary formatted text.
+- Use `--academic-profile gb7713` only for Chinese theses/dissertations or when `gb7713` compliance is explicitly requested; use `--academic-profile ieee` for IEEE-style engineering papers; use `--academic-profile journal` with target journal rules for international SCI/Nature submissions.
+- Pass `--require-mathtype` and `--require-inline-math` only when the target university/project explicitly requires MathType or Word equation objects (do not enforce them by default on OMML/LaTeX/international manuscripts).
 - Omit `--use-word-com --export-pdf` only for early triage. Static-only OOXML results cannot close `TABLE_PAGINATION_UNVERIFIED`, display-equation alignment, right-aligned equation numbering, object overlap, or final page layout.
 - Keep the generated `docx_layout_audit.json`, `docx_layout_audit_report.md`, and optional PDF proof outside the clean manuscript, following the report-directory convention in Step 0.52.
 
@@ -345,7 +346,7 @@ Completion standard:
 
 - `Needs major fixes`: Quarto/Pandoc rendered but Word/PDF QA has unresolved formula, caption, reference, table, or pagination problems.
 - `Needs minor fixes`: remaining issues are local style or spacing corrections.
-- `Submission-ready Word`: Word/PDF page-level QA completed; all formula, table, figure, numbering, citation, heading-style, caption-style, line-spacing, header/footer, and pagination problems corrected; every numbered figure/table has a matching body callout; figure paragraphs, Word tables, titles/captions, and figure notes satisfy the active alignment rule; English/Latin body and caption typography satisfy the active font/size hierarchy; all tables have verified cross-page behavior; and `../shared-references/clean-final-language-gate.md` plus the project-local denylist have 0 unresolved hits.
+- `Submission-ready Word`: Word/PDF page-level QA completed; all formula, table, figure, numbering, citation, heading-style, caption-style, line-spacing, header/footer, and pagination problems corrected; every numbered figure/table has a matching body callout; alignment, typography, and cross-page table behavior satisfy the active target profile; and `clean_final_scanner.py` structural checks have 0 unresolved blockers (with any generic word hits reviewed as non-process prose).
 
 ### Step 0.6: Optional Adapter Playbooks
 

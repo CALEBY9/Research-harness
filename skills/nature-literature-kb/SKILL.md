@@ -3,33 +3,17 @@ name: nature-literature-kb
 description: Retrieve original evidence and published writing exemplars from the author's local paper corpora, prioritizing local sources for relevant research and manuscript work. Also inspect, build or maintain their verified indexes.
 ---
 
-## Codex CLI Adaptation
+## Host Adaptation
 
-This skill provides the local registered-paper-corpus adapter for Research Agent.
+This skill provides the local registered-paper-corpus adapter across Antigravity, ZCode, and Codex.
 
-- Interpret Claude slash-command references such as `/nature-literature-kb` as the Codex skill name `nature-literature-kb`.
-- Map Claude tools to Codex operations: `Read`/`Glob`/`Grep` to shell reads/searches, `Write`/`Edit` to local file edits, and `Bash` to PowerShell-compatible `shell_command`.
-- Do not assume Claude Code hooks, settings, slash-command routing, or Claude-only frontmatter fields exist in Codex CLI.
-- Use this skill only as local-document intelligence support; it does not replace `research-agent` for topic discovery.
-- Follow the applicable user-level and project-local `AGENTS.md`.
+- Execute file reads, searches, edits, and terminal commands using the active host's native tools.
+- Do not assume a single host's hooks, slash-command routing, or host-specific `AGENTS.md` file applies outside its directory scope; follow the active global and project rules.
+- Use this skill as local-document retrieval and evidence support alongside `research-agent` or direct writing/analysis tasks.
 
 # nature-literature-kb
 
-Use this skill to integrate an existing, explicitly bound local literature
-library. This package does not include the author's private corpus, indexes or
-`research_library.py` backend.
-
-Resolve the KB root from the current project's documented configuration or an
-explicit user-supplied path, then `RESEARCH_AGENT_KB_ROOT`. Verify the actual
-backend and index before using any route below. Historical author paths are
-recovery examples, not defaults for another machine. Do not create or rebuild a
-library merely because this skill is installed.
-
-If no library is configured, return `KB_CORPUS_UNBOUND` to the caller and continue
-the requested research using supplied originals or `nature-academic-search` and
-`nature-reader`. Missing optional KB integration does not block ordinary writing.
-Do not fabricate local hits, silently substitute indexes or characterize corpus
-absence as a scientific evidence gap.
+Use this skill when the user asks to build, refresh, inspect, or query the papers branch of the unified LLM knowledge-base project on D drive.
 
 This is the first retrieval source for relevant literature-dependent research
 and substantive manuscript writing. Infer the corpus from the topic, project
@@ -63,10 +47,10 @@ need no new literature search.
 
 ## Canonical Entry
 
-Use the verified root as `<KB_ROOT>` throughout these backend examples:
+Canonical unified LLM KB root:
 
 ```text
-<KB_ROOT>
+D:\03_Agent4Sci\01_LLM-knowledge_base\research_wiki
 ```
 
 Knowledge branches:
@@ -82,7 +66,7 @@ wiki\notes\                           # actual source-linked reading notes only
 Project-specific paper indexes should live under:
 
 ```text
-<KB_ROOT>/papers/indexes/<corpus_id>
+D:\03_Agent4Sci\01_LLM-knowledge_base\research_wiki\papers\indexes\<corpus_id>
 ```
 
 Public library names (storage/run names are internal provenance):
@@ -98,7 +82,7 @@ figure_references  图件参考库: existing Nature figure owner and design-refe
 Unified PDF storage policy:
 
 ```text
-<KB_ROOT>/papers/sources/<corpus_id>/pdfs
+D:\03_Agent4Sci\01_LLM-knowledge_base\research_wiki\papers\sources\<corpus_id>\pdfs
 ```
 
 Keep PDFs, derived chunks, metadata, QC artifacts, and generated indexes in separate sibling directories.
@@ -128,6 +112,8 @@ For a concrete recall gap, retry with `--hybrid`: existing offline hybrid
 candidates map to repaired pages only when PDF bytes are identical. Inspect
 `unmapped_hybrid_candidates`; this is not a new dense index or a reranker.
 
+A moved library may have a working CLI and stale absolute paths inside its index registries. For a query reporting `PARTIAL_FAILURE`, inspect each searched source, failed source, and returned candidate. Read usable candidates by `source_run` and `chunk_id` with enough space for the indicated anchor. If a context block remains inaccessible, open the returned local PDF and verify its stored SHA-256 and physical page before citing. Disclose the missing search coverage. An empty result from a failed stream cannot support a novelty claim.
+
 Operational root is the canonical KB root above. Typical agent-internal call:
 
 ```powershell
@@ -142,45 +128,11 @@ Choose the context mode from the writing intent:
 | Interpreting findings or comparing results with method/figure context | `results` |
 | A specific supporting passage or local subsection | `section` |
 
-`section` recovers the whole observed Introduction for its subsection hits;
-`narrative` connects source-observed Abstract, Introduction, Methods, Results,
-Discussion and Conclusion. Read `context.blocks`, not the navigation snippet.
-Inspect `missing_components`, `structure`, `source_binding_status`, candidate
-links and source warnings. Method/figure links need scientific interpretation;
-an unavailable hierarchy or historical missing PDF hash remains uncertain.
-
-For sources selected for the manuscript, inspect `status`, `anchor_included`,
-`unread_ranges` and `continuation`. Follow the same run, chunk and context mode
-until the needed sections and qualifications have been read. Use returned
-`continuation.offset`; allow at least `minimum_chars_for_next_block` so the next
-paragraph/table/formula fits intact. The adapter does not silently cut a source
-block. Do not read every search candidate merely because it was returned.
-`anchor_source_offset` can target the observed anchor before filling surrounding
-conditions; native sources offer a text-matched block range when available,
-otherwise only a page-start candidate. Their section hierarchy remains unverified. A targeted offset
-does not mean earlier material or the whole narrative has been read.
-
-The query adapter prioritizes a source anchor when reading from the start would
-exhaust that paper's share of the text budget. Inspect `selection_strategy` and
-`preceding_continuation`: for a selected paper, use its run/chunk/mode and offset
-to read earlier conditions as needed, then follow the forward `continuation`.
-`stop_before_offset` marks the already-reached source boundary; it is not a CLI
-option. For connected narrative learning, recover the relevant preceding and
-following sections in source order. If the anchor is still absent, use the
-reported `minimum_chars_for_anchor` or next whole-block requirement for the next
-bounded read. Never call a focused or PARTIAL read a complete Introduction.
-
-When configured, local reranking follows fused recall and uses selected enriched
-titles with their recorded status. Inspect `reranking`, errors and per-result
-`rerank.token_coverage`; a ranking score is not evidence support. A reranker error
-is explicit PARTIAL_FAILURE. `--no-rerank` is a troubleshooting fallback, not a
-silent replacement for a failed model. Do not interpret model-trimmed ranking
-input as the original evidence read; use the source-context reader above.
-Front-matter hits (such as ARTICLEINFO/keywords) can be redirected to an observed
-Abstract or Introduction chunk in the same paper and source run. Inspect
-`reading_anchor` and `rerank.source_chunk_id`; retain the original recall locator
-and use the reading anchor or returned continuation for source reading. A
-`FRONT_MATTER_NAVIGATION_ONLY` passage is navigation, not scientific evidence.
+- Read `context.blocks` (not navigation snippets) and follow `docs/research_library.md` in the KB root for detailed pagination/rerank flags (`--offset`, `--max-chars`, `--list-sections`, `--section-id`, `--hybrid`, `--json-output`, `--library`).
+- Check `status`, `unread_ranges`, `continuation.offset`, `missing_components`, and `source_binding_status` before treating a partial or `FRONT_MATTER_NAVIGATION_ONLY` snippet as complete evidence; never invent unread context or treat reranker scores as proof.
+- Query `--library external_materials` for secondary articles/tools and `--library research_notes` for reading notes; keep both distinct from verified primary paper evidence.
+- For figures/tables/formulas, `object --run-dir "<source_run>" --paper-id "<paper_id>" --block-id "<block_id>"` returns the original object/image (add `--render-page "<page.png>"` when visual page layout matters) so values can be verified directly against the original page.
+- Explicit additions use `research_library.py add <path>`; no scheduled scans or full-corpus rebuilds are run automatically.
 
 ```powershell
 python -B papers/scripts/research_library.py read --run-dir "<source_run>" --chunk-id "<chunk_id>" --context-mode narrative --offset <continuation.offset> --max-chars <sufficient_text_budget>
@@ -188,48 +140,12 @@ python -B papers/scripts/research_library.py read --run-dir "<source_run>" --chu
 python -B papers/scripts/research_library.py read --run-dir "<source_run>" --chunk-id "<chunk_id>" --section-id "<observed_section_id>"
 ```
 
-Save large JSON responses under the task's existing evidence/log location and
-read bounded block ranges. Receiving a file or a truncated tool response does
-not mean its contents were read. `COMPLETE` describes the selected source scope,
-not whole-paper semantic completeness. Check missing sections and original PDF
-pages when the claim needs them; do not infer absence from an unrecognized heading.
-Keep different PDF versions separate and verify identity plus original locators
-before citation. If needed support remains unavailable, hold that claim and
-continue the supported prose, using external search for the specific gap.
-
-Source-text budgets are shared across papers with unused capacity redistributed;
-they are not model-token budgets. Large responses should use `--json-output`
-under the task's evidence area, followed by bounded reading. Unread range lists
-may be abbreviated, but continuations retain the exact block offset. Do not
-classify `evidence_relation=UNASSESSED` as support. Reuse existing task notes to
-connect actual claims with source locators, study conditions and qualifications.
-
-For secondary articles or method/tool originals query `--library external_materials`
-and inspect `external_results`. Actual source-linked reading notes use
-`--library research_notes` and `note_results`; generated source cards are excluded.
-`--library all` keeps papers, notes and external materials separate. Read a selected
-material or reading note with `read --note-file "<source_file>"`; it is not verified
-paper evidence. After actual reading and authorized writeback, publish a note under
-`wiki/notes/` with its original read JSON; never count imported articles as completed notes. For a
-selected figure/table/formula, `object --run-dir "<source_run>" --paper-id
-"<paper_id>" --block-id "<block_id>"` returns the original object and available
-image path. Inspect the image/PDF, headers, units, notes and definitions before
-using scientific values. Design references continue through `nature-figure`.
-If image files are missing or page layout matters, add `--render-page
-"<new_task_page.png>"` to the object command and visually inspect the exported
-original PDF page. Existing image files are preserved; export is not interpretation.
-Explicit additions use `research_library.py add <supplied PDF/MD/TXT path>`;
-no scheduled scan, watch service, automatic framework install or whole-corpus
-rebuild is part of ordinary writing.
-
 ### DL-GEE: optional historical hybrid recall expansion
 
-This route is optional and specific to an already configured DL-GEE backend.
-Resolve the operational root from the verified binding. The following example
-applies when the environment variable names that same verified root:
+Operational root:
 
 ```powershell
-Set-Location -LiteralPath $env:RESEARCH_AGENT_KB_ROOT
+cd "D:\03_Agent4Sci\01_LLM-knowledge_base\research_wiki"
 ```
 
 Read-only query of the hash-verified active hybrid `run_*` index:
@@ -271,10 +187,6 @@ python papers\scripts\build_dlgee_literature_index.py --limit 5 --output-root "p
 
 ### Green-certificate/carbon-power: archived hybrid backend
 
-The paths in this subsection are historical author-specific recovery examples.
-Use them only for that explicitly selected archived project after verifying its
-own rules. They are not a required installation or a generic KB interface.
-
 The executable currently lives at:
 
 ```text
@@ -287,7 +199,7 @@ For a read-only query of the existing relocated index, preflight both resources 
 
 ```powershell
 $toolRoot = "D:\01_research\01_green certificate-carbon coupling\tools\literature_kb"
-$kbDir = "D:\03_Agent4Science\01_LLM-knowledge_base\research_wiki\papers\indexes\green_certificate_carbon_power\run_20260605"
+$kbDir = "D:\03_Agent4Sci\01_LLM-knowledge_base\research_wiki\papers\indexes\green_certificate_carbon_power\run_20260605"
 Test-Path -LiteralPath "$toolRoot\literature_kb.py"
 Test-Path -LiteralPath "$kbDir\manifest.json"
 python -c "import faiss, rank_bm25, pandas, numpy, fitz, yaml"
@@ -296,11 +208,11 @@ python "$toolRoot\literature_kb.py" query --kb-dir "$kbDir" --query "绿色证�
 
 If the dependency preflight fails, return `KB_ENVIRONMENT_MISSING`. Do not install packages or change the archived project automatically.
 
-## Author backend contracts (only when explicitly bound)
+## Current Pipeline Contract
 
-- Source corpus: shared KB PDFs under `<KB_ROOT>/papers/sources/<corpus_id>/pdfs`, unless the verified existing backend documents another layout.
-- Output root: `<KB_ROOT>/papers/indexes/<corpus_id>`.
-- DL-GEE corpus: original PDFs, chunks, metadata and extraction artifacts remain a separate source boundary; do not merge them into another topic's index.
+- Source corpus: shared KB PDFs under `D:\03_Agent4Sci\01_LLM-knowledge_base\research_wiki\papers\sources\green_certificate_carbon_power\papers`.
+- Output root: `D:\03_Agent4Sci\01_LLM-knowledge_base\research_wiki\papers\indexes\green_certificate_carbon_power`.
+- DL-GEE corpus: original PDFs, existing PDF chunks, metadata, extraction outputs, and QC artifacts are stored under `D:\03_Agent4Sci\01_LLM-knowledge_base\research_wiki\papers\sources\dl_gee_literature`; treat this as a separate corpus and do not merge it into the green-certificate/carbon-power index.
 - Before build/query, verify the canonical root and selected corpus/index path exist. Treat older roots only as provenance unless the user explicitly selects them.
 - DL-GEE default manuscript route: `manage_dlgee_library.py query/read` searches the repaired main FTS run, supplement and healthy manual additions, then recovers source context. Read its reported runs and coverage; no dense update is implied. The historical hybrid remains registered in `papers/indexes/dl_gee_literature/active_run.json`: pinned Qwen3-Embedding-0.6B/FAISS plus the immutable parent SQLite FTS5/BM25 run, fused with RRF. Its BM25 parent is the historical lexical fallback; keep its chunk namespace separate.
 - Green-certificate archived backend: MinerU/PyMuPDF extraction, semantic chunks, dense index + BM25 reciprocal-rank fusion, and section/short-chunk reranking. Its artifacts are `manifest.json`, `kb_stats.json`, `kb_quality_report.md`, `chunks.csv`, `papers.csv`, `dense.index`, and `bm25.pkl`.

@@ -17,7 +17,7 @@ or `<image2ppt-root>/.venv/Scripts/python.exe` on Windows for every `python`
 command below. Do not continue after a failed `doctor`; install only the reported
 missing dependency, then rerun it.
 
-Do not discover or invoke another Skill, CLI, Prompt, Schema, module, or state machine.
+Use this CLI for stateful reconstruction and validation. For a new presentation from a paper or notes, use the host's presentation authoring workflow. If original scientific imagery must be preserved, select an editable native layout with the author's supplied image where the reconstruction contract cannot represent that asset faithfully.
 
 ## Read the local contracts progressively
 
@@ -82,7 +82,10 @@ explicit local result. Use the CLI image contract only when the built-in tool is
 unavailable, errors, cannot read an input, or returns no valid local output. A
 missing optional argument such as model, mask, size, quality, or output path never
 authorizes fallback. Record the actual producer and permitted fallback reason in
-`imagegen-jobs.json`.
+`imagegen-jobs.json`. On runtimes without `image_gen.imagegen` (such as
+Antigravity with its native `image-generator` subagent), follow
+`prompts/page-worker-base.md` to use the host's native image generation/editing
+capability or the CLI image contract directly.
 
 ### 1. Preflight and OCR choice
 

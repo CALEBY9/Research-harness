@@ -22,7 +22,7 @@ EXPECTED_ROUTES = {
     "RA-DECISION-05-EXPERT-LENS": "nature-decision",
     "RA-DECISION-06-HOME-PURCHASE": "nature-decision",
     "RA-DECISION-07-UNBUNDLED-EXPERT": "nature-decision",
-    "RA-DISTILLER-01-PUBLIC-DECISION-FRAMEWORK": "nature-scholar-distiller",
+    "RA-DISTILLER-01-PUBLIC-DECISION-FRAMEWORK": "writing-dna-skill",
     "RA-INSIGHT-01-PHENOMENON": "nature-scientific-insight",
     "RA-INSIGHT-02-NOVEL-PUBLISHABLE": "nature-scientific-insight",
 }
@@ -35,7 +35,7 @@ class DecisionSkillTests(unittest.TestCase):
         links = re.findall(r"\]\((references/[^)]+\.md)\)", body)
         self.assertEqual(
             {Path(link).name for link in links},
-            set(EXPECTED_CARDS),
+            set(EXPECTED_CARDS) | {"example-decisions.md"},
         )
         for link in links:
             with self.subTest(link=link):

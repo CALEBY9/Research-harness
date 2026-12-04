@@ -1,14 +1,13 @@
 ---
 name: nature-evidence-audit
-description: Evidence audit and reproducibility gate for environment-science claims, data, code, experiments, figures, manifests, and submission packages; formerly code_repro.
-version: 2.0.1
+description: Audit research evidence and reproducibility, or check an accepted manuscript against a Publisher Proof / Galley Proof. Use for 科研证据审计、出版社清样校对、Author Queries and returned proofs; formerly code_repro.
+metadata:
+  version: "2.1.0"
 ---
 
-Use subagents only when the user explicitly requests delegation; otherwise perform role checks locally.
+# Research Evidence Audit
 
-# Research Evidence Audit — 环境科学
-
-Audit the evidence chain and reproducibility of a research project from: **$ARGUMENTS**
+Audit the evidence chain, reproducibility, or publisher proof of a research project.
 
 ## Role in the Research Workflow
 
@@ -17,6 +16,9 @@ Audit the evidence chain and reproducibility of a research project from: **$ARGU
 Compatibility: if the user or an older workflow note says `code_repro`, treat it as the old name for `nature-evidence-audit`.
 
 Use it for the requested audit of analysis, figures, or manuscript evidence. Coordinate with `nature-data-analysis`, `research-agent` only where an identified issue needs that owner. Do not run a figure or paper-production chain merely to perform an audit.
+
+For a publisher proof, Author Query, or returned proof, use the
+[production proof mode](references/production-proof.md) and **run the bundled `scripts/proof_compare.py` engine first** to produce deterministic DOCX↔PDF token diffs, bounding boxes, AQ extraction, and optional 150-DPI page renders before manual inspection.
 
 For empirical, computational, or figure-bearing manuscripts, `nature-evidence-audit` is the final evidence and artifact-manifest gate before submission packaging.
 
@@ -133,9 +135,9 @@ For important in-scope runs, inspect the existing run manifest or create `RUN_MA
 [Not rerun / Rerun passed / Rerun differs / Not reproducible]
 ````
 
-## Artifact Manifest Template
+## Artifact Manifest Template (On-Demand Full-Submission Only)
 
-For paper-ready outputs, create `results/review_package/ARTIFACT_MANIFEST.md`. This is the evidence handoff from analysis, figures, writing, review, and reproducibility into submission-package work owned by `research-agent`:
+Only when the user explicitly requests a **complete submission-ready evidence manifest**, create or update `results/review_package/ARTIFACT_MANIFEST.md` (selecting only the sections applicable to the project; do not block focused code, claim, or proof audits on empty boilerplate tables):
 
 ```markdown
 # Artifact Manifest
@@ -179,9 +181,9 @@ For paper-ready outputs, create `results/review_package/ARTIFACT_MANIFEST.md`. T
 
 Use `Workflow Dependency Trace` when flat artifact tables are not enough to explain how source data, preprocessing, analysis, figure generation, and manuscript claims depend on each other. Keep it lightweight: add only nodes needed to diagnose reproducibility or submission blockers.
 
-## Missing Artifact Manifest Gate
+## Missing Artifact Manifest Guidance
 
-If a submission package lacks `results/review_package/ARTIFACT_MANIFEST.md`, complete the manifest within the requested artifact-write scope, or report the missing traceability in read-only mode. This blocks submission-readiness certification, not ordinary manuscript drafting.
+If an explicit full submission-package readiness audit lacks `results/review_package/ARTIFACT_MANIFEST.md`, complete the applicable sections within task authorization or report the missing traceability in read-only mode. Do not block ordinary focused code/evidence checks or publisher proof comparisons on creating this manifest.
 
 Minimum skeleton rows should be built from existing materials, not invented:
 - reuse existing claim labels when available; otherwise assign provisional `C###` IDs and mark them as provisional
@@ -212,9 +214,7 @@ Apply four cross-cutting checks, where applicable, regardless of verification ch
 - `canonical final-artifact integrity`: when a submission DOCX/PDF is generated or assembled from LaTeX, Markdown, a builder, or staged source files, compare the canonical final artifact with a clean rebuild or a structural inventory of paragraphs, sections, tables, media relationships, and figure hashes. Any unexplained orphan text, extra image/table, stale figure, or manual tail insertion is `BLOCK`.
 - `version coherence`: every manuscript claim must resolve to the declared canonical dataset, run, candidate, or an explicit version-boundary/join manifest. Silently mixing branches, or using a later prompt/code rule to describe an earlier output that was not rerun under that rule, is `BLOCK`.
 - `validation-actor provenance`: verify whether each rater, reviewer, annotator, or adjudicator was a human, expert, model, agent, or mixed process, and require the corresponding returned artifact or signoff. Model/agent passes must not be described as human or expert validation; an actor-identity contradiction is `BLOCK`.
-- `equation semantic integrity`: for formula-bearing submission or proof artifacts, require the exact ledger defined in `../shared-references/equation-semantic-integrity-gate.md`. Reconcile displayed equation count/number, exact symbol sets, first-use/local definitions, aliases, units, cross-references, model/code/config locators, and current artifact hashes. A stale ledger, unparsed equation, or material formula-model contradiction is `BLOCK`; successful extraction or rendering alone is not evidence of correctness.
-
-For formula-bearing closeout, run `python <skill-directory>/../shared-references/scripts/equation_semantic_gate.py <ledger.json> --verify-files` with resolved active-platform paths and record the command/result. The script checks ledger structure and, with this flag, artifact files/hashes. Populated symbol lists or a model locator do not prove equation-to-source/model semantics; inspect those correspondences separately and record evidence before claiming semantic PASS. Unresolved manual review still blocks closeout.
+- `equation semantic integrity`: for formula-bearing submission or proof artifacts, verify displayed equation count/number, symbol definitions, aliases, units, cross-references, and code/model correspondences directly against source files. Only generate the full JSON ledger (`../shared-references/equation-semantic-integrity-gate.md` + `equation_semantic_gate.py --verify-files`) when a formula-heavy full-submission package audit explicitly requests a machine-checked hash ledger (note: the script checks JSON structure and file hashes, not math semantics).
 
 In production proof mode, compare the exact accepted author source against the exact production proof and classify every requested correction as `PUBLISHER_ERROR`, `OBVIOUS_AUTHOR_ERROR`, `CLARITY_CORRECTION`, `SCIENTIFIC_DECISION_REQUIRED`, or `MODEL_OR_RESULTS_CHANGE`. Only the first three may be locally applied within an authorized editing task when a unique authoritative basis exists and model behavior/results remain unchanged. The last two require author decision and editor approval and prevent final closeout while unresolved.
 

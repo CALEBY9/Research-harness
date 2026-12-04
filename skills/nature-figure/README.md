@@ -42,7 +42,7 @@
 |------|------|------------|
 | 多面板论文图 | <a href="assets/gallery/fig1-material-mechanism-rich.png"><img src="assets/gallery/fig1-material-mechanism-rich.png" width="220" alt="Material design and physical validation"></a> | 机制示意、图像面板、定量结果和相关性放在同一证据链中 |
 | 图表类型 atlas | <a href="assets/chart-atlas/atlas-03-heatmaps.png"><img src="assets/chart-atlas/atlas-03-heatmaps.png" width="220" alt="Heatmap atlas"></a> | 热图、注释矩阵、聚类块和发散色标的组合模式 |
-| 第三方 figures4papers 参考 | [上游项目](https://github.com/ChenLiu-1996/figures4papers)（不随包提供） | 仅研究布局与表达模式；使用前核对上游许可 |
+| 第三方 figures4papers 参考 | <a href="assets/figures4papers/figure_VIGIL/figures/comparison_radar.png"><img src="assets/figures4papers/figure_VIGIL/figures/comparison_radar.png" width="220" alt="VIGIL comparison radar"></a> | 仅用于研究 layout、legend 和多指标比较语法；使用前阅读独立版权说明 |
 
 ## 你需要提供
 
@@ -71,7 +71,7 @@
 - `scripts/validate_figure.py`：Python/R 绘图源码的可复现静态 QA。
 - `scripts/audit_pdf_text.py`：扫描导出 PDF 的 `Tf` 操作符，发现 mathtext 上下标等低于 5 pt 的实际字形。
 - `scripts/figure_safety.py`：严格单调插值和基于数据/误差范围的标签高度 helper。
-- `figures4papers`：外部参考集合，因未确认再分发许可不随包提供；既有本机文件保留，不能据此推断可复制或发布。
+- `assets/figures4papers/`：保留的第三方参考脚本与预览图；不自动适用本仓库 MIT License，使用前阅读 `THIRD_PARTY_NOTICES.md`。
 
 ## 边界
 
@@ -87,11 +87,11 @@
 
 - `nature-statistics`：检查统计标注、n 定义和 p 值表述。
 - `nature-writing`：把图件结论放回手稿叙事。
-- `nature-paper2ppt`：把论文图件整理成汇报幻灯片。
+- `ppt-master`：从论文图件与内容从零构建可编辑汇报幻灯片。
 
 ## 与其他技能的关系
 
 - 如果任务核心是统计解释、样本量定义或显著性表述，优先让 `nature-statistics` 先把文字审清，再回到 `nature-figure` 画图。
 - 如果图件已经定稿，但需要把结论组织成摘要、引言或结果段落，交给 `nature-writing` 继续承接。
-- 如果图件要直接转成组会材料或答辩汇报，再交给 `nature-paper2ppt` 组织成页面。
+- 如果图件要直接转成组会材料或答辩汇报，再交给 `ppt-master` 组织成页面。
 - `nature-figure` 负责图件本身；它不替代统计审查，也不替代手稿叙事。

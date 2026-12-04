@@ -14,7 +14,7 @@ Build a Paper Card that helps a researcher reconstruct the paper's reasoning and
 
 ## Scope
 
-Produce only one Paper Card with Sections 01-16. Do not add:
+Produce one Paper Card. Use Sections 01-16 for a full card and the applicable numbered sections for a scoped request. Do not add:
 
 - full-paper bilingual translation;
 - formal reviewer reports;
